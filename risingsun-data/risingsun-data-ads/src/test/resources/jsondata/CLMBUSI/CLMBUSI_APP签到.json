@@ -1,0 +1,39 @@
+[
+  {
+    "owner": "CLMBUSI",
+    "tableName": "MC_SURVEY_USER_SIGN_LOG",
+    "loaderTime": "2020-08-15 11:29:28.849",
+    "opTs": "2020-08-15 11:29:28.849",
+    "operationType": "I",
+    "PRIORITY": "A00",
+    "seqid": "0",
+    "scn": "1597462169980",
+    "columnNum": "1",
+    "afterColumnList": [
+      {
+        "survey_user_sign_log_id": "12345677",
+        "survey_user_code": "2222222222222",
+        "create_time": "2020-08-15 11:29:28.849",
+        "sign_status": "2",
+        "licenseno": "8888888888"
+      }
+    ]
+  },
+  {
+    "owner": "CLMBUSI",
+    "tableName": "PRPDUSER",
+    "loaderTime": "2020-08-15 11:29:28.849",
+    "opTs": "2020-08-15 11:29:28.849",
+    "operationType": "I",
+    "PRIORITY": "A00",
+    "seqid": "0",
+    "scn": "1597462169980",
+    "columnNum": "1",
+    "afterColumnList": [
+      {
+        "usercode": "2222222222222",
+        "comcode": "66666"
+      }
+    ]
+  }
+]

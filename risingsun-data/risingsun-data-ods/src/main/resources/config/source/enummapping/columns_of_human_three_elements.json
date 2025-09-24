@@ -1,0 +1,12 @@
+{
+  "SYS0056_S01_PARTY": {
+    "name": "name",
+    "id_type": "credential_type",
+    "id_code": "credential_no"
+  },
+  "SYS0056_T02_USER": {
+    "name": "name",
+    "id_type": "id_type",
+    "id_code": "id_code"
+  }
+}

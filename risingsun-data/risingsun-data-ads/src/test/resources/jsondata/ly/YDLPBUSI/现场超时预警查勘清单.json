@@ -1,0 +1,68 @@
+[
+  {
+    "tableName": "MC_SURVEY_USER_SIGN_LOG",
+    "owner": "P09AUTOOWNER",
+    "tranid": "361132523970977726",
+    "loaderTime": "2020-09_10 13:15:05.262",
+    "columnNum": "11",
+    "opTs": "20200911131505261",
+    "operationType": "I",
+    "PRIORITY": "A00",
+    "afterColumnList": [
+      {
+        "survey_user_sign_log_id": "005",
+        "usercode": "user003",
+        "username": "阿三",
+        "mobile": "1388888888888",
+        "comcode": "34011851",
+        "registno": "reg003",
+        "reportdate": "2020-09-10 13:15:05.262",
+        "create_time": "2020-09-11 13:15:05.262",
+        "reporthour": "13:15:05.261",
+        "arrive_lng": "123.456",
+        "arrive_lat": "567.890",
+        "survey_user_code": "user003",
+        "sign_status": "5"
+      }
+    ],
+    "seqid": "0",
+    "scn": "20200911131505266",
+    "rowid": "AAArcyAOPAAL9leAAy"
+  },
+  {
+    "tableName": "MC_CASE_TASK",
+    "owner": "P09AUTOOWNER",
+    "tranid": "361132523970977726",
+    "loaderTime": "2020-09_10 13:15:05.262",
+    "columnNum": "16",
+    "opTs": "20200911131505261",
+    "operationType": "I",
+    "PRIORITY": "A00",
+    "afterColumnList": [
+      {
+        "taskid": "task003",
+        "usercode": "user003",
+        "username": "阿三",
+        "mobile": "1388888888888",
+        "comcode": "34011851",
+        "regist_no": "reg003",
+        "reportdate": "2020-09-10 13:15:05.262",
+        "createtime": "2020-09-10 13:15:05.262",
+        "reporthour": "13:15:05.261",
+        "lng": "123.456",
+        "lat": "567.890",
+        "sign_status": "5",
+        "task_type": "5",
+        "inbox": "user003",
+        "isphonestraight": "22",
+        "taskcatalog": "Check",
+        "accidentno": "003",
+        "checkdate": "",
+        "arrive_time": ""
+      }
+    ],
+    "seqid": "0",
+    "scn": "20200911131505266",
+    "rowid": "AAArcyAOPAAL9leAAy"
+  }
+]

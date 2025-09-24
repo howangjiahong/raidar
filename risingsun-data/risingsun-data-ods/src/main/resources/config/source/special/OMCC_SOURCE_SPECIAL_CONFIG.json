@@ -1,0 +1,19 @@
+[
+  {
+    "specialConfigs": [
+      {
+        "handlerName": "gdTimetoday",
+        "cols": [
+          "gd_insert_time"
+        ]
+      },
+      {
+        "handlerName": "gdRemindtimesAddUpToOne",
+        "cols": [
+          "remindtimes"
+        ]
+      }
+    ],
+    "tableName": "T_CCIC_GD_DOC"
+  }
+]

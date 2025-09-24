@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sec>
+<sql order="1" system="" type="noloop" stage="select data" params="tableName:CLAIM_DWS_RP_CLM_COLLECT_ACNUM,topic:ZHLP_T00201_DEV">
+select 
+concat_ws('|',allcollectdate,comcode) as key,
+comcode        ,
+allcollectdate ,
+regist_num     ,
+avg_num        ,
+comname        ,
+comcode1       ,
+comname1       ,
+comcode2       ,
+comname2       ,
+comcode3       ,
+comname3       ,
+comcode4       ,
+comname4       ,
+comcode5       ,
+comname5       ,
+comcode6       ,
+comname6       ,
+province_code  ,
+city_code      ,
+county_code    ,
+etl_stat_cd    as operationType,
+etl_sys_cd     ,
+etl_job        ,
+etl_src        ,
+etl_inst_dttm  ,
+etl_upd_dttm   ,
+rowlock
+from CH_ZYY_ZHLP_DEV.tmp_CLAIM_DWS_RP_CLM_COLLECT_ACNUM_send where part_zone = date_format(current_timestamp(),'yyyyMMdd')
+</sql>
+</sec>

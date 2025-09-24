@@ -1,0 +1,46 @@
+[
+  {
+    "owner": "CLMBUSI",
+    "tableName": "PRPLCLAIM",
+    "loaderTime": "2020-08-15 11:29:28.849",
+    "opTs": "2020-08-15 11:29:28.849",
+    "operationType": "I",
+    "PRIORITY": "A00",
+    "seqid": "0",
+    "scn": "2617462169980",
+    "rowid": "",
+    "tranid": "",
+    "columnNum": "1",
+    "afterColumnList": [
+      {
+        "registno": "66666983900",
+        "claimno": "44477994445",
+        "sumclaim": "3333.5",
+        "damageflag": "CI",
+        "endcasedate": "2020-08-15 11:29:28"
+      }
+    ]
+  },
+  {
+    "owner": "CLMBUSI",
+    "tableName": "PRPLCLAIM",
+    "loaderTime": "2020-08-15 11:29:28.849",
+    "opTs": "2020-08-15 11:29:28.849",
+    "operationType": "I",
+    "PRIORITY": "A00",
+    "seqid": "0",
+    "scn": "2617462169981",
+    "rowid": "",
+    "tranid": "",
+    "columnNum": "1",
+    "afterColumnList": [
+      {
+        "registno": "66666983900",
+        "claimno": "44477995555",
+        "sumclaim": "123.5",
+        "damageflag": "BI",
+        "endcasedate": "2020-08-15 11:29:28"
+      }
+    ]
+  }
+]

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sec>
+<sql order="1" system="" type="noloop" stage="select data" params="tableName:CLAIM_RULE_FRAUD_YEAR_LIST,topic:ZHLP_T00201_DEV">
+select
+md5(concat_ws('|',stat_dt,Regist_No,quota_type,Id,Rule_Nm)) as key
+,stat_dt
+,regist_no
+,quota_type
+,stat_num_amt
+,emp_no
+,emp_nm
+,emp_phone
+,emp_org_no
+,damg_dttm
+,license_no
+,id
+,inserthis_dttm
+,operaterhis_dttm
+,rule_nm
+,rule_cd
+,org_no_1
+,org_no_2
+,org_no_3
+,org_no_4
+,org_no_5
+,org_no_6
+,prvc_cd
+,city_cd
+,coty_cd
+,etl_stat_cd as operationType
+,etl_sys_cd
+,etl_job
+,etl_src
+,etl_inst_dttm
+,etl_upd_dttm
+,rowlock
+from CH_ZYY_ZHLP_DEV.tmp_CLAIM_QUOTA_MODEL_RULE_FRAUD_LIST_send where part_zone = date_format(current_timestamp(),'yyyyMMdd')
+</sql>
+</sec>

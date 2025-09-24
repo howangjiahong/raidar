@@ -1,0 +1,29 @@
+[
+  {
+    "owner": "mobileclaim",
+    "tableName": "mc_survey_user_sign_log",
+    "loaderTime": "2021-01-27 17:18:05",
+    "opTs": "2021-01-27 17:18:05",
+    "operationType": "I",
+    "PRIORITY": "A00",
+    "seqid": "0",
+    "scn": "1611739085343",
+    "rowid": "",
+    "tranid": "",
+    "columnNum": "1",
+    "afterColumnList": [
+      {
+        "survey_user_sign_log_id": "1140758",
+        "survey_user_name": "李勋",
+        "survey_user_code": "8000862651",
+        "lng": "107.795955",
+        "lat": "26.189155",
+        "location": "贵州省黔东南苗族侗族自治州丹寨县龙泉大道靠近云湶避暑酒店",
+        "data_json": "[{\"cityCode\":\"5226\",\"cityName\":\"黔东南苗族侗族自治州\",\"districtCode\":\"52260008\",\"districtName\":\"丹寨县\",\"provinceCode\":\"贵州省\",\"provinceName\":\"贵州省\"}]",
+        "sign_status": "1",
+        "license_no": "贵HXF104",
+        "create_time": "2021-01-27 17:18:05"
+      }
+    ]
+  }
+]

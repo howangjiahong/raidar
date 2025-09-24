@@ -1,0 +1,41 @@
+[
+  {
+    "PRIORITY": "A00",
+    "afterColumnList": {
+      "FORMDATA_ID": 210210092653228875,
+      "FORM_ID": "e2c4cdc2-74b5-48c5-91d9-45904f1d1cf2",
+      "DATA_STATUS": "U",
+      "OWENER_USER": "U0001",
+      "INSERT_TIME": 1612920413000,
+      "INSERT_USER": "U0001",
+      "LASTMODIFY_TIME": 1612920413000,
+      "LASTMODIFY_USER": "U0001",
+      "SURVEYOR_CODE": "8000764584",
+      "PROVINCE_CODE": "430000",
+      "CITY_CODE": "430300",
+      "SURVEYOR_NAME": "南宇洲",
+      "SURVEYOR_MOBILE": " ",
+      "OPERATE_TIME": "2021-02-10 09:26:22",
+      "DISTRICT_CODE": "43030001",
+      "PROVINCE_NAME": "湖南省",
+      "CITY_NAME": "湘潭市",
+      "DISTRICT_NAME": "雨湖区",
+      "LAST_ASSIGN_TIME": "",
+      "OPERATE_TYPE": "0",
+      "SURVEYOR_TEL": "",
+      "SURVEYOR_ID": null,
+      "OPERATE_POST": "",
+      "OPERATE_SP": ""
+    },
+    "columnNum": "1",
+    "loaderTime": "2021-02-10 10:11:22.639",
+    "opTs": "2021-02-10 09:26:53.000",
+    "operationType": "I",
+    "owner": "OMCC",
+    "rowid": "",
+    "scn": "1612920413000",
+    "seqid": "0",
+    "tableName": "T_CCIC_APP_CLAIM_SIGN",
+    "tranid": ""
+  }
+]

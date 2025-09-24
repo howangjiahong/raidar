@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sec>
+<sql order="1" system="" type="noloop" stage="select data" params="tableName:CLAIM_QUOTA_MODEL_RSFJJ_AMOUNT_LIST,topic:ZHLP_T00201_DEV">
+select 
+concat_ws('|',statistic_time,registno,quota_type) as key,
+statistic_time   ,
+registno         ,
+statistic_num    ,
+survey_user_code ,
+survey_user_name ,
+verifyenddate    ,
+endtime          ,
+inbox            ,
+inbox_name      ,
+warning_rule_name,
+injured_name     ,
+mobile        ,
+quota_type       ,
+comcode          ,
+comcode1         ,
+comcode2         ,
+comcode3         ,
+comcode4         ,
+comcode5         ,
+comcode6         ,
+province_code    ,
+city_code        ,
+county_code      ,
+etl_stat_cd      as operationType,
+etl_sys_cd       ,
+etl_job          ,
+etl_src          ,
+etl_inst_dttm    ,
+etl_upd_dttm,
+rowlock
+from CH_ZYY_ZHLP_DEV.CLAIM_QUOTA_MODEL_RSFJJ_AMOUNT_LIST where part_zone in('20201230', '20210101')
+</sql>
+</sec>

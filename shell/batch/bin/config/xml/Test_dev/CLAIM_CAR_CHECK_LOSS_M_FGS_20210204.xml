@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sec>
+<sql order="1" system="" type="noloop" stage="select data" params="tableName:CLAIM_CAR_CHECK_LOSS_M_FGS,topic:ZHLP_T00201_DEV">
+select
+concat_ws('|',reportdate,comcode) as key,
+reportdate                   ,
+comcode                      ,
+comcode1                     ,
+comcode2                     ,
+comcode3                     ,
+comcode4                     ,
+comcode5                     ,
+comcode6                     ,
+province_code                ,
+city_code                    ,
+county_code                  ,
+zhlp_0091                    ,
+zhlp_0092                    ,
+zhlp_0093                    ,
+zhlp_0094                    ,
+zhlp_0095                    ,
+zhlp_0096                    ,
+zhlp_0097                    ,
+zhlp_0098                    ,
+zhlp_0100                    ,
+zhlp_0146                    ,
+zhlp_0124                    ,
+zhlp_0125                    ,
+zhlp_0192                    ,
+zhlp_0102                    ,
+zhlp_0103                    ,
+zhlp_0126                    ,
+etl_stat_cd                as operationType  ,
+etl_sys_cd                   ,
+etl_job                      ,
+etl_src                      ,
+etl_inst_dttm                ,
+etl_upd_dttm                 ,
+rowlock
+from  CH_ZYY_ZHLP.CLAIM_CAR_CHECK_LOSS_M_FGS where part_zone = date_format(current_timestamp(),'yyyyMMdd')
+</sql>
+</sec>
+

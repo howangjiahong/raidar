@@ -1,0 +1,129 @@
+[
+  {
+    "sourceSystem": "YDLPBUSI",
+    "targetTableName": "CLAIM_CHECK_USER_GPS",
+    "order": "1",
+    "targetScn": [
+      "PRPDUSER",
+      "MC_SURVEY_USER_GPS"
+    ],
+    "combinationMap": [
+      {
+        "alias": "md5Userid",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${MC_SURVEY_USER_GPS.survey_user_gps_id}"
+          ]
+        }
+      },
+      {
+        "alias": "statistic_time",
+        "specialHandle": {
+          "handleName": "SubstringHandler",
+          "parameters": [
+            "${MC_SURVEY_USER_GPS.create_time}",
+            "0",
+            "10"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5Userid}",
+      "${MC_SURVEY_USER_GPS.survey_user_gps_id}",
+      "${MC_SURVEY_USER_GPS.create_time}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "YDLPBUSI.MC_SURVEY_USER_GPS",
+      "alias": "MC_SURVEY_USER_GPS"
+    },
+    "relations": [
+      {
+        "sourceTableName": "CLMBUSI.PRPDUSER",
+        "relationType": "inner",
+        "alias": "PRPDUSER",
+        "source": false,
+        "on": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${PRPDUSER.usercode}",
+                "rightCondition": "${MC_SURVEY_USER_GPS.survey_user_code}"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "columnList": [
+      {
+        "srcColumnName": "${MC_SURVEY_USER_GPS.survey_user_code}",
+        "dstColumnName": "survey_user_code",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${statistic_time}",
+        "dstColumnName": "statistic_time",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${PRPDUSER.username}",
+        "dstColumnName": "survey_user_name",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MC_SURVEY_USER_GPS.imei}",
+        "dstColumnName": "imei",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MC_SURVEY_USER_GPS.lng}",
+        "dstColumnName": "longitude",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MC_SURVEY_USER_GPS.lat}",
+        "dstColumnName": "latitude",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MC_SURVEY_USER_GPS.location_set}",
+        "dstColumnName": "location_set",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MC_SURVEY_USER_GPS.upload_time}",
+        "dstColumnName": "gps_time",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MC_SURVEY_USER_GPS.create_time}",
+        "dstColumnName": "create_time",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${PRPDUSER.comcode}",
+        "dstColumnName": "comcode",
+        "validate": "",
+        "priority": ""
+      }
+    ]
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "owner": "mobileclaim",
+    "tableName": "mc_survey_user_sign_log",
+    "loaderTime": "2020-12-23 08:00:31",
+    "opTs": "2020-12-23 08:00:31",
+    "operationType": "I",
+    "PRIORITY": "A00",
+    "seqid": "0",
+    "scn": "1608681631357",
+    "rowid": "",
+    "tranid": "",
+    "columnNum": "1",
+    "afterColumnList": [
+      {
+        "survey_user_sign_log_id": "986500",
+        "survey_user_name": "杨永恺",
+        "survey_user_code": "8000867477",
+        "lng": "121.296685",
+        "lat": "31.199142",
+        "location": "上海市青浦区徐灵路靠近青浦区徐泾第三幼儿园",
+        "data_json": "",
+        "sign_status": "0",
+        "license_no": "",
+        "create_time": "2020-12-23 08:00:31"
+      }
+    ]
+  }
+]

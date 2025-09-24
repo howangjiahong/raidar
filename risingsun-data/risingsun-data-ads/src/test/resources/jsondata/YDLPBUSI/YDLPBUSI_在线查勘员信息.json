@@ -1,0 +1,23 @@
+[{
+  "owner": "YDLPBUSI",
+  "tableName": "MC_SURVEY_USER_GPS",
+  "loaderTime": "2020-08-15 11:29:28.849",
+  "opTs": "2020-08-15 11:29:28.849",
+  "operationType": "I",
+  "PRIORITY": "A00",
+  "seqid": "0",
+  "scn": "1597462169980",
+  "columnNum": "1",
+  "afterColumnList": [
+    {
+      "survey_user_gps_id":"87654321",
+      "survey_user_code":"user003",
+      "imei":"2134455667778889",
+      "lng":"120.352782",
+      "lat":"31.550966",
+      "location_set":"",
+      "upload_time":"2020-09-22 09:24:28.849",
+      "create_time":"2020-09-22 09:24:28.849"
+    }
+  ]
+}]

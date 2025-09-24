@@ -1,0 +1,29 @@
+[
+  {
+    "owner": "mobileclaim",
+    "tableName": "mc_survey_user_sign_log",
+    "loaderTime": "2021-01-03 09:00:37",
+    "opTs": "2021-01-03 09:00:37",
+    "operationType": "I",
+    "PRIORITY": "A00",
+    "seqid": "0",
+    "scn": "1609635637518",
+    "rowid": "",
+    "tranid": "",
+    "columnNum": "1",
+    "afterColumnList": [
+      {
+        "survey_user_sign_log_id": "1034609",
+        "survey_user_name": "任建华",
+        "survey_user_code": "8000555466",
+        "lng": "107.61061",
+        "lat": "37.554898",
+        "location": "陕西省榆林市定边县226县道靠近阳光宝贝幼儿园",
+        "data_json": "[{\"cityCode\":\"6108\",\"cityName\":\"榆林市\",\"districtCode\":\"61080007\",\"districtName\":\"定边县\",\"provinceCode\":\"陕西省\",\"provinceName\":\"陕西省\"}]",
+        "sign_status": "1",
+        "license_no": "陕KNB512",
+        "create_time": "2021-01-03 09:00:37"
+      }
+    ]
+  }
+]

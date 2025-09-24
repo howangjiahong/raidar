@@ -1,0 +1,25 @@
+[
+{
+	"owner": "P09AUTOOWNER",
+	"tranid": "361132523970977726",
+	"loaderTime": "2020-09-14 20:12:02.044",
+	"columnNum": "152",
+	"opTs": "2020-09-14 20:12:02.042",
+	"operationType": "I",
+	"priority": "A00",
+	"afterColumnList": [{
+			"create_time":"2018-04-03 16:59:41",
+			"regist_no":"RDFA320200000017710365",
+			"task_type":"5",
+			"arrive_time":"",
+			"taskpersonitems": "W_001",
+			"taskid":"123545",
+			"case_task_id":"1235456"
+		}
+	],
+	"seqid": "0",
+	"tableName": "mc_case_task",
+	"scn": "1600089073201",
+	"rowid": "AAArcyAOPAAL9leAAy"
+}
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "owner": "CLMBUSI",
+    "tableName": "PRPLCASEGUIDANCEVRIFY",
+    "operationType": "I",
+    "columnNum": 22,
+    "opTs": "2020-09-16 11:38:56",
+    "scn": "14632196485539",
+    "seqid": "1645462",
+    "tranid": "3096250520346733",
+    "loaderTime": "2020-09-16 11:39:00",
+    "rowid": "AAASg0AAFAAEKW7AAb",
+    "afterColumnList": {
+      "ID": "c1a44963ec794677881eec882a3e76eb",
+      "FRAUDID": "7989d62c66b64cedaa53c821a7baad94",
+      "REGISTNO": "RDFA320200000000381984",
+      "ISSUBMITSURVEY": "1",
+      "REMARK": "尽快结案",
+      "FLAG": "",
+      "SUBMITSURVEYTYPE": "",
+      "INPUTTIME": "2020-09-16 00:00:00",
+      "INSERTTIMEFORHIS": "2020-09-16 11:38:56",
+      "OPERATETIMEFORHIS": "",
+      "ISDUTYTRACKING": "0",
+      "INDEMNITYDUTY": "4",
+      "INDEMNITYDUTYRATE": "100",
+      "DUTYTRACKHANDLCODE": "",
+      "DUTYTRACKREMARK": "",
+      "DUTYTRACKHANDLNAME": ""
+    }
+  }
+]

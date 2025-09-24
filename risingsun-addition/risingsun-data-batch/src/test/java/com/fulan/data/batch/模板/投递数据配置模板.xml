@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sec>
+<sql order="1" system="" type="noloop" stage="select data" params="tableName:claim_check_vehicle_info,topic:ZHLP_OBD_TEST" >
+select * from ccic_zhlp.ex_dwd_claim_check_vehicle_info
+</sql>
+</sec> 

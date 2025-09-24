@@ -1,0 +1,40 @@
+[
+  {
+    "owner": "CLMBUSI",
+    "tableName": "PRPLCLAIMLOSSITEMS",
+    "operationType": "I",
+    "columnNum": 30,
+    "opTs": "2020-09-14 16:56:55",
+    "scn": "14631397976755",
+    "seqid": "1344632",
+    "tranid": "281479272889917",
+    "loaderTime": "2020-09-14 16:56:59",
+    "rowid": "AAASYFAAYAAJMmMAAX",
+    "afterColumnList": {
+      "ID": "2540f75a89944f27acd179e76ef40c6d",
+      "REGISTNO": "RDFA320200000000381984",
+      "POLICYNO": "PDFA20340100140032400009",
+      "POLICYTYPE": "",
+      "LINKPOLICYNO": "PDEJ20340100140000000002",
+      "COMCODE": "34010014",
+      "ITEMID": "CDDH20200000680322",
+      "ITEMNO": "001",
+      "ITEMFLAG": "1",
+      "ITEMNAME": "皖HRH031",
+      "ACTUALLICENSENO": "皖HRH031",
+      "LICENSENO": "皖HRH031",
+      "ITEMIDENTITYTYPE": "",
+      "ITEMIDENTITYNO": "",
+      "BELONGTOITEMID": "",
+      "ITEMTYPE": "C",
+      "INDEMNITYDUTY": "",
+      "VERIFYTIME": "",
+      "VALIDSTATUS": "1",
+      "FLAG": "",
+      "INPUTTIME": "2020-09-14 00:00:00",
+      "INSERTTIMEFORHIS": "2020-09-14 16:56:55",
+      "OPERATETIMEFORHIS": "2020-09-14 16:56:55",
+      "LOCKSTATUS": ""
+    }
+  }
+]

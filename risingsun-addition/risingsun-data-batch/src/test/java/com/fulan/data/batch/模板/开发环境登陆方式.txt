@@ -1,0 +1,6 @@
+10.1.12.185
+bigdata_zhlp  ccic1234
+
+TMOUT=0\r\p
+kinit bigdata_zhlp -kt /ccic-lp/bigdata_zhlp.keytab\n\p
+cd /ccic-lp/ccic_pro/\r\p

@@ -1,0 +1,19 @@
+[{
+  "owner": "P09AUTOOWNER",
+  "tranid": "361132523970977726",
+  "loaderTime": "2020-08-15 10:37:14.969",
+  "columnNum": "9",
+  "opTs": "2020-08-15 10:37:14.959",
+  "operationType": "I",
+  "PRIORITY": "A01",
+  "afterColumnList": [
+    {
+      "itemid": "21310001",
+      "injurycode":"1"
+    }
+  ],
+  "seqid": "0",
+  "tableName": "PRPLPERSON",
+  "scn": "2020-08-15 10:37:14.959",
+  "rowid": "AAArcyAOPAAL9leAAy"
+}]

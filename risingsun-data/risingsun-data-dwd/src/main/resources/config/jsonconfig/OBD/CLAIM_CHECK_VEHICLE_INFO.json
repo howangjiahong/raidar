@@ -1,0 +1,208 @@
+[{
+  "sourceSystem": "OBD",
+  "targetTableName": "CLAIM_CHECK_VEHICLE_INFO",
+  "order": "1",
+  "targetScn":[
+    "ORG_INFO",
+    "MAX_OBD_GPS"
+  ],
+  "combinationMap": [
+    {
+      "alias":"md5Plateno",
+      "specialHandle":{
+        "handleName":"Md5Handler",
+        "parameters":[
+          "${ORG_INFO.plateno}"
+        ]
+      }
+    },
+    {
+      "alias":"last_time_date",
+      "specialHandle":{
+        "handleName":"TimestampToDateHandler",
+        "parameters":[
+          "${MAX_OBD_GPS.time}",
+          "yyyy-MM-dd HH:mm:ss"
+        ]
+      }
+    },
+    {
+      "alias": "statistic_time",
+      "specialHandle": {
+        "handleName": "SubstringHandler",
+        "parameters": [
+          "${last_time_date}",
+          "0",
+          "10"
+        ]
+      }
+    }
+  ],
+  "rowKey":[
+    "${md5Plateno}",
+    "${ORG_INFO.plateno}"
+  ],
+  "sourcePrimaryTable": {
+    "tableName": "OBD.ORG_INFO",
+    "alias": "ORG_INFO"
+  },
+  "relations": [
+    {
+      "sourceTableName": "OBD.MAX_GPS",
+      "relationType": "left",
+      "alias": "MAX_OBD_GPS",
+      "on": {
+        "operatorSymbol": "and",
+        "conditionList": [
+          {
+            "conditionType": "simple",
+            "conditionContext": {
+              "expression": {
+                "expressionType": "=",
+                "dataType": "String",
+                "formatter": ""
+              },
+              "leftCondition": "${ORG_INFO.plateno}",
+              "rightCondition": "${MAX_OBD_GPS.plateno}"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "columnList": [
+    {
+      "srcColumnName":"${ORG_INFO.comcode}",
+      "dstColumnName":"comcode",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${ORG_INFO.plateno}",
+      "dstColumnName":"plateno",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${MAX_OBD_GPS.color}",
+      "dstColumnName":"color",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${MAX_OBD_GPS.longitude}",
+      "dstColumnName":"longitude",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${MAX_OBD_GPS.latitude}",
+      "dstColumnName":"latitude",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${MAX_OBD_GPS.time}",
+      "dstColumnName":"gps_time",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${MAX_OBD_GPS.speed}",
+      "dstColumnName":"speed",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${MAX_OBD_GPS.angle}",
+      "dstColumnName":"angle",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${MAX_OBD_GPS.height}",
+      "dstColumnName":"height",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${MAX_OBD_GPS.gsmsig}",
+      "dstColumnName":"gsmsig",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${MAX_OBD_GPS.satellitecount}",
+      "dstColumnName":"satellitecount",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${MAX_OBD_GPS.acc}",
+      "dstColumnName":"acc",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${MAX_OBD_GPS.address}",
+      "dstColumnName":"address",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${MAX_OBD_GPS.mileage}",
+      "dstColumnName":"mileage",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${MAX_OBD_GPS.brake}",
+      "dstColumnName":"brake",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${MAX_OBD_GPS.recordvelocity}",
+      "dstColumnName":"recordvelocity",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${MAX_OBD_GPS.gpsvalid}",
+      "dstColumnName":"gpsvalid",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${MAX_OBD_GPS.brakingforce}",
+      "dstColumnName":"brakingforce",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${MAX_OBD_GPS.time}",
+      "dstColumnName":"last_time_original",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${statistic_time}",
+      "dstColumnName":"statistic_time",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${last_time_date}",
+      "dstColumnName":"latest_time",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${ORG_INFO.comcode}",
+      "dstColumnName":"comcode",
+      "validate":"",
+      "priority":""
+    }
+  ]
+}
+]

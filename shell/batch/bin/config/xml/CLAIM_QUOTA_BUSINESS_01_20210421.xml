@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sec>
+<sql order="1" system="" type="noloop" stage="select data" params="tableName:CLAIM_QUOTA_BUSINESS_01,topic:ZHLP_T00201_DEV">
+select 
+concat_ws('|',quota_code,statistic_time,comcode) as key,
+quota_code      ,
+quota_code_name ,
+statistic_time,
+statistic_num   ,
+comcode         ,
+comcode1        ,
+comcode2        ,
+comcode3        ,
+comcode4        ,
+comcode5        ,
+comcode6        ,
+province_code   ,
+city_code       ,
+county_code     ,
+crt_time        ,
+etl_stat_cd     as operationType,
+etl_sys_cd      ,
+etl_job         ,
+etl_src         ,
+etl_inst_dttm   ,
+etl_upd_dttm,
+rowlock
+from CH_ZYY_ZHLP_DEV.tmp_CLAIM_QUOTA_BUSINESS_01_send where part_zone = '20210420'
+</sql>
+</sec>

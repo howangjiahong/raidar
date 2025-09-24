@@ -1,0 +1,44 @@
+[
+  {
+    "owner": "P09AUTOOWNER",
+    "tranid": "361132523970977726",
+    "loaderTime": "2020-09-02 14:38:03.984",
+    "columnNum": "25",
+    "opTs": "2020-09-02 14:38:03.984",
+    "operationType": "I",
+    "PRIORITY": "A00",
+    "afterColumnList": [
+      {
+        "commit_timestamp": "2019-03-20 09:12:50.0",
+        "policy_id": "9900000000000298",
+        "insert_by": "260064029580813",
+        "is_first_effective_version": "N",
+        "insert_time": "2019-03-19 11:39:51.0",
+        "dml_type": "U",
+        "is_rollbacked": "Y",
+        "update_time": "2019-03-20 09:12:49.0",
+        "revision_timestamp": "1552966791933",
+        "update_by": "260064029580813",
+        "revision_id": "7900000000001487",
+        "transaction_id": "1246450165",
+        "revision_comments": "Rollbacked by at new revision[id=3005695725276984],old startEffectiveDate:2019-04-20 00:00:00.0,old endEffectiveDate:9999-09-09 00:00:00.0",
+        "trace_id": "f3a1fd382ae25566",
+        "rollback_time": "2019-03-20 09:12:49.0",
+        "end_time": "2019-03-20 09:12:49.0",
+        "transaction_type": "-1",
+        "entity_id": "3003664443882041",
+        "sync_timestamp": "2019-03-20 09:13:00.0",
+        "start_time": "2019-03-19 11:39:51.0",
+        "entity_type": "1",
+        "start_effective_date": "",
+        "index_num": "2",
+        "end_effective_date": "",
+        "issue_time": "2019-03-19 11:39:51.0"
+      }
+    ],
+    "seqid": "0",
+    "tableName": "T1_PUB_REVISION_INFO",
+    "scn": "2020-09-02 14:38:03.984",
+    "rowid": "AAArcyAOPAAL9leAAy"
+  }
+]

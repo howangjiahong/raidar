@@ -1,0 +1,194 @@
+[
+  {
+    "targetTableName": "CLAIM_DWS_RP_CLM_CASHSUM",
+    "order": "1",
+    "combinationMap": [
+      {
+        "alias":"claimdate",
+        "specialHandle":{
+          "handleName":"ReportDateHandler",
+          "parameters":[
+            "${CLAIM_DWD_RP_CLM_CASHSUM.claimdate}"
+          ]
+        }
+      },
+      {
+        "alias":"md5registno",
+        "specialHandle":{
+          "handleName":"Md5Handler",
+          "parameters":[
+            "${CLAIM_DWD_RP_CLM_CASHSUM.registno}"
+          ]
+        }
+      }
+    ],
+    "rowKey":[
+      "${md5registno}",
+      "${CLAIM_DWD_RP_CLM_CASHSUM.registno}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_RP_CLM_CASHSUM",
+      "alias": "CLAIM_DWD_RP_CLM_CASHSUM"
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_CLM_CASHSUM.policytype}",
+        "dstColumnName": "policytype",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${claimdate}",
+        "dstColumnName": "claimdate",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_CLM_CASHSUM.report_time}",
+        "dstColumnName": "report_time",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_CLM_CASHSUM.damageareaprovince}",
+        "dstColumnName": "damageareaprovince",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_CLM_CASHSUM.damageareacity}",
+        "dstColumnName": "damageareacity",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_CLM_CASHSUM.damageareadistrict}",
+        "dstColumnName": "damageareadistrict",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_CLM_CASHSUM.damageareaprovince}",
+        "dstColumnName": "province_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_CLM_CASHSUM.damageareacity}",
+        "dstColumnName": "city_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_CLM_CASHSUM.damageareadistrict}",
+        "dstColumnName": "county_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_CLM_CASHSUM.registno}",
+        "dstColumnName": "registno",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_CLM_CASHSUM.sumclaim}",
+        "dstColumnName": "sumclaim",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_CLM_CASHSUM.bom_sumclaim}",
+        "dstColumnName": "bom_sumclaim",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_CLM_CASHSUM.bus_sumclaim}",
+        "dstColumnName": "bus_sumclaim",
+        "accumulativeTag": "false"
+      },
+
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_CLM_CASHSUM.bom_claimdate}",
+        "dstColumnName": "bom_claimdate",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_CLM_CASHSUM.bus_claimdate}",
+        "dstColumnName": "bus_claimdate",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_CLM_CASHSUM.reportdate}",
+        "dstColumnName": "reportdate",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_CLM_CASHSUM.reporthour}",
+        "dstColumnName": "reporthour",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_CLM_CASHSUM.casetp}",
+        "dstColumnName": "casetp",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_CLM_CASHSUM.report_comcode}",
+        "dstColumnName": "report_comcode",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_CLM_CASHSUM.damageaddress}",
+        "dstColumnName": "damageaddress",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_CLM_CASHSUM.damagestartdate}",
+        "dstColumnName": "damagestartdate",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_CLM_CASHSUM.damagestarthour}",
+        "dstColumnName": "damagestarthour",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_CLM_CASHSUM.damage_time}",
+        "dstColumnName": "damage_time",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_CLM_CASHSUM.survey_user_code}",
+        "dstColumnName": "survey_user_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_CLM_CASHSUM.survey_user_name}",
+        "dstColumnName": "survey_user_name",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_CLM_CASHSUM.survey_user_comcode}",
+        "dstColumnName": "survey_user_comcode",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_CLM_CASHSUM.submit_time}",
+        "dstColumnName": "submit_time",
+        "accumulativeTag": "false"
+      },
+
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_CLM_CASHSUM.full_damageaddress}",
+        "dstColumnName": "full_damageaddress",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_CLM_CASHSUM.province_name}",
+        "dstColumnName": "province_name",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_CLM_CASHSUM.city_name}",
+        "dstColumnName": "city_name",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_CLM_CASHSUM.county_name}",
+        "dstColumnName": "county_name",
+        "accumulativeTag": "false"
+      }
+    ]
+  }
+]

@@ -1,0 +1,233 @@
+[
+  {
+    "sourceSystem": "CLMBUSI",
+    "targetTableName": "CLAIM_DWD_RPLOSS_DELAY_CARINFO",
+    "order": "1",
+    "targetScn": [
+      "PRPLREGIST",
+      "T_EDF_TASK",
+      "PRPLCARLOSSAPPROVAL",
+      "PRPDUSER"
+    ],
+    "combinationMap": [
+      {
+        "alias": "md5_key",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${T_EDF_TASK.taskid}"
+          ]
+        }
+      },
+      {
+        "alias": "license_no",
+        "specialHandle": {
+          "handleName": "ConcatWsStringHandler",
+          "parameters": [
+            "/",
+            "${T_EDF_TASK.licenseno}",
+            "${T_EDF_TASK.vfield34}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5_key}",
+      "${T_EDF_TASK.taskid}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLMBUSI.PRPLREGIST",
+      "alias": "PRPLREGIST"
+    },
+    "relations": [
+      {
+        "sourceTableName": "CLMBUSI.T_EDF_TASK",
+        "relationType": "inner",
+        "alias": "T_EDF_TASK",
+        "on": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${PRPLREGIST.registno}",
+                "rightCondition": "${T_EDF_TASK.registno}"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "sourceTableName": "CLMBUSI.PRPLCARLOSSAPPROVAL",
+        "relationType": "left",
+        "alias": "PRPLCARLOSSAPPROVAL",
+        "on": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${PRPLCARLOSSAPPROVAL.lossapprovalid}",
+                "rightCondition": "${T_EDF_TASK.businesskey}"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "sourceTableName": "CLMBUSI.PRPDUSER",
+        "relationType": "inner",
+        "alias": "PRPDUSER",
+        "source": false,
+        "on": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${PRPDUSER.usercode}",
+                "rightCondition": "${T_EDF_TASK.inbox}"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${T_EDF_TASK.taskcatalog}",
+            "rightCondition": "CarLossApproval"
+          }
+        },
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "<>",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${T_EDF_TASK.cancel}",
+            "rightCondition": "1"
+          }
+        },
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${T_EDF_TASK.endtime}",
+            "rightCondition": ""
+          }
+        },
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${PRPLREGIST.canceldate}",
+            "rightCondition": ""
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${T_EDF_TASK.businesskey}",
+        "dstColumnName": "businesskey",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${T_EDF_TASK.taskid}",
+        "dstColumnName": "taskid",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${PRPDUSER.comcode}",
+        "dstColumnName": "comcode",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${PRPLREGIST.registno}",
+        "dstColumnName": "registno",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${PRPLREGIST.casetp}",
+        "dstColumnName": "casetp",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${license_no}",
+        "dstColumnName": "licenseno",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${T_EDF_TASK.starttime}",
+        "dstColumnName": "starttime",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${T_EDF_TASK.inbox}",
+        "dstColumnName": "task_user_code",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${PRPDUSER.username}",
+        "dstColumnName": "task_user_name",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${PRPDUSER.mobile}",
+        "dstColumnName": "mobile",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${PRPLCARLOSSAPPROVAL.sumlossapproval}",
+        "dstColumnName": "sumlossapproval",
+        "validate": "",
+        "priority": ""
+      }
+    ]
+  }
+]

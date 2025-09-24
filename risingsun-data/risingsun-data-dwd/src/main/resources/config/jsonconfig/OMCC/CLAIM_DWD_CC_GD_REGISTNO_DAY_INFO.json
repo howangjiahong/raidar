@@ -1,0 +1,76 @@
+[
+  {
+    "sourceSystem": "OMCC",
+    "targetTableName": "CLAIM_DWD_CC_GD_REGISTNO_DAY_INFO",
+    "order": "1",
+    "targetScn": [
+      "MAX_CC_GD_REGISTNO_DAY"
+    ],
+    "combinationMap": [
+      {
+        "alias": "md5Key",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${MAX_CC_GD_REGISTNO_DAY.regist_no}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5Key}",
+      "${MAX_CC_GD_REGISTNO_DAY.regist_no}",
+      "${MAX_CC_GD_REGISTNO_DAY.call_request}",
+      "${MAX_CC_GD_REGISTNO_DAY.gd_insert_day}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "OMCC.MAX_CC_GD_REGISTNO_DAY",
+      "alias": "MAX_CC_GD_REGISTNO_DAY"
+    },
+    "relations": [],
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "<>",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${MAX_CC_GD_REGISTNO_DAY.subcomcode2}",
+            "rightCondition": ""
+          }
+        }
+      ]
+    },
+
+    "columnList": [
+      {
+        "srcColumnName": "${MAX_CC_GD_REGISTNO_DAY.regist_no}",
+        "dstColumnName": "regist_no",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MAX_CC_GD_REGISTNO_DAY.subcomcode2}",
+        "dstColumnName": "comcode",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MAX_CC_GD_REGISTNO_DAY.call_request}",
+        "dstColumnName": "call_request",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MAX_CC_GD_REGISTNO_DAY.gd_insert_day}",
+        "dstColumnName": "gd_insert_day",
+        "validate": "",
+        "priority": ""
+      }
+    ]
+  }
+]

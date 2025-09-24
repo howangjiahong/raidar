@@ -1,0 +1,365 @@
+[
+  {
+    "sourceSystem": "OMCC",
+    "targetTableName": "CLAIM_DWD_CC_GD_POLICYNO_DAY_INFO",
+    "order": "1",
+    "targetScn": [
+      "MIDDLE_CC_GD_POLICYNO_DAY",
+      "MAX_CC_GD_POLICYNO_CB"
+    ],
+    "combinationMap": [
+      {
+        "alias": "md5Key",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${MIDDLE_CC_GD_POLICYNO_DAY.policy_no}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5Key}",
+      "${MIDDLE_CC_GD_POLICYNO_DAY.policy_no}",
+      "${MAX_CC_GD_POLICYNO_CB.call_request}",
+      "${MIDDLE_CC_GD_POLICYNO_DAY.gd_insert_day}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "OMCC.MIDDLE_CC_GD_POLICYNO_DAY",
+      "alias": "MIDDLE_CC_GD_POLICYNO_DAY"
+    },
+    "relations": [
+      {
+        "sourceTableName": "OMCC.MAX_CC_GD_POLICYNO",
+        "relationType": "inner",
+        "alias": "MAX_CC_GD_POLICYNO_CB",
+        "on": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${MAX_CC_GD_POLICYNO_CB.policy_no}",
+                "rightCondition": "${MIDDLE_CC_GD_POLICYNO_DAY.policy_no}"
+              }
+            },
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${MAX_CC_GD_POLICYNO_CB.call_request}",
+                "rightCondition":"${MIDDLE_CC_GD_POLICYNO_DAY.CB_call_request}"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "where":{
+      "operatorSymbol":"and",
+      "conditionList":[
+        {
+          "conditionType":"simple",
+          "conditionContext":{
+            "expression":{
+              "expressionType":"<>",
+              "dataType":"String",
+              "formatter":""
+            },
+            "leftCondition":"${MAX_CC_GD_POLICYNO_CB.subcomcode2}",
+            "rightCondition":""
+          }
+        },
+        {
+          "conditionType":"simple",
+          "conditionContext":{
+            "expression":{
+              "expressionType":"=",
+              "dataType":"String",
+              "formatter":""
+            },
+            "leftCondition":"${MIDDLE_CC_GD_POLICYNO_DAY.is_CB}",
+            "rightCondition":"1"
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${MIDDLE_CC_GD_POLICYNO_DAY.policy_no}",
+        "dstColumnName": "policy_no",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MAX_CC_GD_POLICYNO_CB.subcomcode2}",
+        "dstColumnName": "comcode",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MIDDLE_CC_GD_POLICYNO_DAY.is_CB}",
+        "dstColumnName": "is_CB",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MIDDLE_CC_GD_POLICYNO_DAY.gd_insert_day}",
+        "dstColumnName": "gd_insert_day",
+        "validate": "",
+        "priority": ""
+      }
+    ]
+  },
+  {
+    "sourceSystem": "OMCC",
+    "targetTableName": "CLAIM_DWD_CC_GD_POLICYNO_DAY_INFO",
+    "order": "2",
+    "targetScn": [
+      "MIDDLE_CC_GD_POLICYNO_DAY",
+      "MAX_CC_GD_POLICYNO_TS"
+    ],
+    "combinationMap": [
+      {
+        "alias": "md5Key",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${MIDDLE_CC_GD_POLICYNO_DAY.policy_no}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5Key}",
+      "${MIDDLE_CC_GD_POLICYNO_DAY.policy_no}",
+      "${MAX_CC_GD_POLICYNO_TS.call_request}",
+      "${MIDDLE_CC_GD_POLICYNO_DAY.gd_insert_day}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "OMCC.MIDDLE_CC_GD_POLICYNO_DAY",
+      "alias": "MIDDLE_CC_GD_POLICYNO_DAY"
+    },
+    "relations": [
+      {
+        "sourceTableName": "OMCC.MAX_CC_GD_POLICYNO",
+        "relationType": "inner",
+        "alias": "MAX_CC_GD_POLICYNO_TS",
+        "on": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${MAX_CC_GD_POLICYNO_TS.policy_no}",
+                "rightCondition": "${MIDDLE_CC_GD_POLICYNO_DAY.policy_no}"
+              }
+            },
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${MAX_CC_GD_POLICYNO_TS.call_request}",
+                "rightCondition": "${MIDDLE_CC_GD_POLICYNO_DAY.TS_call_request}"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "where":{
+      "operatorSymbol":"and",
+      "conditionList":[
+        {
+          "conditionType":"simple",
+          "conditionContext":{
+            "expression":{
+              "expressionType":"<>",
+              "dataType":"String",
+              "formatter":""
+            },
+            "leftCondition":"${MAX_CC_GD_POLICYNO_TS.subcomcode2}",
+            "rightCondition":""
+          }
+        },
+        {
+          "conditionType":"simple",
+          "conditionContext":{
+            "expression":{
+              "expressionType":"=",
+              "dataType":"String",
+              "formatter":""
+            },
+            "leftCondition":"${MIDDLE_CC_GD_POLICYNO_DAY.is_TS}",
+            "rightCondition":"1"
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${MIDDLE_CC_GD_POLICYNO_DAY.policy_no}",
+        "dstColumnName": "policy_no",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MAX_CC_GD_POLICYNO_TS.subcomcode2}",
+        "dstColumnName": "comcode",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MIDDLE_CC_GD_POLICYNO_DAY.is_TS}",
+        "dstColumnName": "is_TS",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MIDDLE_CC_GD_POLICYNO_DAY.gd_insert_day}",
+        "dstColumnName": "gd_insert_day",
+        "validate": "",
+        "priority": ""
+      }
+    ]
+  },
+  {
+    "sourceSystem": "OMCC",
+    "targetTableName": "CLAIM_DWD_CC_GD_POLICYNO_DAY_INFO",
+    "order": "3",
+    "targetScn": [
+      "MIDDLE_CC_GD_POLICYNO_DAY",
+      "MAX_CC_GD_POLICYNO_BY"
+    ],
+    "combinationMap": [
+      {
+        "alias": "md5Key",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${MIDDLE_CC_GD_POLICYNO_DAY.policy_no}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5Key}",
+      "${MIDDLE_CC_GD_POLICYNO_DAY.policy_no}",
+      "${MAX_CC_GD_POLICYNO_BY.call_request}",
+      "${MIDDLE_CC_GD_POLICYNO_DAY.gd_insert_day}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "OMCC.MIDDLE_CC_GD_POLICYNO_DAY",
+      "alias": "MIDDLE_CC_GD_POLICYNO_DAY"
+    },
+    "relations": [
+      {
+        "sourceTableName": "OMCC.MAX_CC_GD_POLICYNO",
+        "relationType": "inner",
+        "alias": "MAX_CC_GD_POLICYNO_BY",
+        "on": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${MAX_CC_GD_POLICYNO_BY.policy_no}",
+                "rightCondition": "${MIDDLE_CC_GD_POLICYNO_DAY.policy_no}"
+              }
+            },
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${MAX_CC_GD_POLICYNO_BY.call_request}",
+                "rightCondition": "${MIDDLE_CC_GD_POLICYNO_DAY.BY_call_request}"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "where":{
+      "operatorSymbol":"and",
+      "conditionList":[
+        {
+          "conditionType":"simple",
+          "conditionContext":{
+            "expression":{
+              "expressionType":"<>",
+              "dataType":"String",
+              "formatter":""
+            },
+            "leftCondition":"${MAX_CC_GD_POLICYNO_BY.subcomcode2}",
+            "rightCondition":""
+          }
+        },
+        {
+          "conditionType":"simple",
+          "conditionContext":{
+            "expression":{
+              "expressionType":"=",
+              "dataType":"String",
+              "formatter":""
+            },
+            "leftCondition":"${MIDDLE_CC_GD_POLICYNO_DAY.is_BY}",
+            "rightCondition":"1"
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${MIDDLE_CC_GD_POLICYNO_DAY.policy_no}",
+        "dstColumnName": "policy_no",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MAX_CC_GD_POLICYNO_BY.subcomcode2}",
+        "dstColumnName": "comcode",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MIDDLE_CC_GD_POLICYNO_DAY.is_BY}",
+        "dstColumnName": "is_BY",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MIDDLE_CC_GD_POLICYNO_DAY.gd_insert_day}",
+        "dstColumnName": "gd_insert_day",
+        "validate": "",
+        "priority": ""
+      }
+    ]
+  }
+]

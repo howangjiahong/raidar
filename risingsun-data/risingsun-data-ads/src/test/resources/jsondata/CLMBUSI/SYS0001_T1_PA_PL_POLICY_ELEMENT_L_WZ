@@ -1,0 +1,39 @@
+[
+  {
+    "owner": "P09AUTOOWNER",
+    "tranid": "361132523970977726",
+    "loaderTime": "2020-08-15 10:05:55.662",
+    "columnNum": "20",
+    "opTs": "2020-08-15 10:05:55.662",
+    "operationType": "I",
+    "PRIORITY": "A00",
+    "afterColumnList": [
+      {
+        "end_revision_id": "7900000000000007",
+        "commit_timestamp": "2019-03-19 11:39:53.0",
+        "business_object_id": "26002895899",
+        "policy_id": "9900000000000002",
+        "detached_parent_element_id": "",
+        "policy_element_id": "9900000000000002",
+        "insert_by": "26004917171",
+        "policy_status": "2",
+        "insert_time": "2019-02-19 11:36:58.0",
+        "element_type": "POLICY",
+        "parent_element_type": "",
+        "sync_timestamp": "2019-03-19 11:40:56.0",
+        "dml_type": "U",
+        "sequence_number": "1",
+        "revision_type": "0",
+        "update_time": "2019-02-19 11:36:58.0",
+        "dynamic_fields": "",
+        "parent_policy_element_id": "",
+        "start_revision_id": "7900000000000006",
+        "update_by": "26004917171"
+      }
+    ],
+    "seqid": "0",
+    "tableName": "T1_PA_PL_POLICY_ELEMENT_L",
+    "scn": "2020-08-15 10:05:55.662",
+    "rowid": "AAArcyAOPAAL9leAAy"
+  }
+]

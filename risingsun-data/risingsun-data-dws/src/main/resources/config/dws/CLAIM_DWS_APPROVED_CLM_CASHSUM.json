@@ -1,0 +1,53 @@
+[
+  {
+    "targetTableName": "CLAIM_DWS_APPROVED_CLM_CASHSUM",
+    "order": "1",
+    "combinationMap": [
+      {
+        "alias":"md5ComCode",
+        "specialHandle":{
+          "handleName":"Md5Handler",
+          "parameters":[
+            "${CLAIM_DWD_APPROVED_CLM_MONY.comcode}"
+          ]
+        }
+      },{
+        "alias":"realUnderwriteenddate",
+        "specialHandle":{
+          "handleName":"SubstringHandler",
+          "parameters":[
+            "${CLAIM_DWD_APPROVED_CLM_MONY.underwriteenddate}",
+            "0",
+            "10"
+          ]
+        }
+      }
+    ],
+    "rowKey":[
+      "${md5ComCode}",
+      "${CLAIM_DWD_APPROVED_CLM_MONY.comcode}",
+      "${realUnderwriteenddate}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_APPROVED_CLM_MONY",
+      "alias": "CLAIM_DWD_APPROVED_CLM_MONY"
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${CLAIM_DWD_APPROVED_CLM_MONY.sumpaid}",
+        "dstColumnName": "sumpaid",
+        "accumulativeTag": "true"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_APPROVED_CLM_MONY.comcode}",
+        "dstColumnName": "comcode",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${realUnderwriteenddate}",
+        "dstColumnName": "underwriteenddate",
+        "accumulativeTag": "false"
+      }
+    ]
+  }
+]

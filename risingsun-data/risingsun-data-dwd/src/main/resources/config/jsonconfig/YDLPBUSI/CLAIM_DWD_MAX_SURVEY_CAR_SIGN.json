@@ -1,0 +1,123 @@
+[
+  {
+    "sourceSystem": "YDLPBUSI",
+    "targetTableName": "CLAIM_DWD_MAX_SURVEY_CAR_SIGN",
+    "order": "1",
+    "targetScn":[
+      "MAX_MC_SURVEY_USER_SIGN_LOG_LICENSE_NO",
+      "PRPDUSER"
+    ],
+    "combinationMap": [
+      {
+        "alias":"md5licenseNo",
+        "specialHandle":{
+          "handleName":"Md5Handler",
+          "parameters":[
+            "${MAX_MC_SURVEY_USER_SIGN_LOG_LICENSE_NO.license_no}"
+          ]
+        }
+      }
+    ],
+    "rowKey":[
+      "${md5licenseNo}",
+      "${MAX_MC_SURVEY_USER_SIGN_LOG_LICENSE_NO.license_no}",
+      "${PRPDUSER.comcode}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "YDLPBUSI.MAX_MC_SURVEY_USER_SIGN_LOG_LICENSE_NO",
+      "alias": "MAX_MC_SURVEY_USER_SIGN_LOG_LICENSE_NO"
+    },
+    "relations": [
+      {
+        "sourceTableName": "CLMBUSI.PRPDUSER",
+        "relationType": "inner",
+        "alias": "PRPDUSER",
+        "source": false,
+        "on": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${MAX_MC_SURVEY_USER_SIGN_LOG_LICENSE_NO.survey_user_code}",
+                "rightCondition": "${PRPDUSER.usercode}"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${MAX_MC_SURVEY_USER_SIGN_LOG_LICENSE_NO.sign_status}",
+            "rightCondition": "1"
+          }
+        },
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "<>",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${MAX_MC_SURVEY_USER_SIGN_LOG_LICENSE_NO.license_no}",
+            "rightCondition": ""
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName":"${MAX_MC_SURVEY_USER_SIGN_LOG_LICENSE_NO.sign_status}",
+        "dstColumnName":"sign_status",
+        "validate":"",
+        "priority":""
+      },
+      {
+        "srcColumnName":"${MAX_MC_SURVEY_USER_SIGN_LOG_LICENSE_NO.create_time}",
+        "dstColumnName":"sign_time",
+        "validate":"",
+        "priority":""
+      },
+      {
+        "srcColumnName":"${MAX_MC_SURVEY_USER_SIGN_LOG_LICENSE_NO.license_no}",
+        "dstColumnName":"licenseno",
+        "validate":"",
+        "priority":""
+      },
+      {
+        "srcColumnName":"${MAX_MC_SURVEY_USER_SIGN_LOG_LICENSE_NO.survey_user_code}",
+        "dstColumnName":"survey_user_code",
+        "validate":"",
+        "priority":""
+      },
+      {
+        "srcColumnName":"${MAX_MC_SURVEY_USER_SIGN_LOG_LICENSE_NO.survey_user_name}",
+        "dstColumnName":"survey_user_name",
+        "validate":"",
+        "priority":""
+      },
+      {
+        "srcColumnName":"${PRPDUSER.comcode}",
+        "dstColumnName":"comcode",
+        "validate":"",
+        "priority":""
+      }
+    ]
+  }
+]

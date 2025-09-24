@@ -1,0 +1,22 @@
+[{
+  "owner": "CLMBUSI",
+  "tableName": "T_PUB_POLICY_REGION_CFG",
+  "operationType": "I",
+  "columnNum": 149,
+  "opTs": "2020-09-07 15:39:26",
+  "scn": "14631319455736",
+  "seqid": "5629",
+  "tranid": "2814754066473902",
+  "loaderTime": "2020-09-07 15:39:29",
+  "rowid": "AAASoBAAFAAFyORAAB",
+  "afterColumnList": {
+    "ORG_CODE": "36010111",
+    "PROVINCE_CODE": "530000",
+    "CITY_CODE": "532900",
+    "COUNTY_CODE": "5329012",
+    "ORG_ID":"1008415",
+    "PROVINCE_NAME":"浙江省",
+    "CITY_NAME": "衢州市",
+    "COUNTY_NAME":"柯城区"
+  }
+}]

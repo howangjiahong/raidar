@@ -1,0 +1,420 @@
+[
+  {
+    "sourceSystem": "CLMBUSI",
+    "targetTableName": "CLAIM_DWD_UNDECIDED_LESS1W",
+    "order": "1",
+    "targetScn":[
+      "PRPLREGIST",
+      "PRPLACCIDENTCASERELATED",
+      "PRPLACCIDENTCHECK",
+      "PRPDUSER",
+      "PRPLCLAIM_BI",
+      "PRPLCLAIM_CI",
+      "PRPLCLAIMLOSS_SIGN_BI",
+      "PRPLCLAIMLOSS_SIGN_CI"
+    ],
+    "combinationMap": [
+      {
+        "alias":"md5registno",
+        "specialHandle":{
+          "handleName":"Md5Handler",
+          "parameters":[
+            "${PRPLREGIST.registno}"
+          ]
+        }
+      },
+      {
+        "alias":"claim_type",
+        "specialHandle":{
+          "handleName":"CalculateClaimTypeHandler",
+          "parameters":[
+            "${PRPLCLAIMLOSS_SIGN_BI.claim_type}",
+            "${PRPLCLAIMLOSS_SIGN_CI.claim_type}"
+          ]
+        }
+      },
+      {
+        "alias":"claim_date",
+        "specialHandle":{
+          "handleName":"CalculateClaimDateHandler",
+          "parameters":[
+            "${PRPLCLAIM_BI.registno}",
+            "${PRPLCLAIM_BI.damageflag}",
+            "${PRPLCLAIM_BI.endcasedate}",
+            "${PRPLCLAIM_BI.recancelflag}",
+            "${PRPLCLAIM_BI.claimdate}",
+            "${PRPLCLAIM_CI.registno}",
+            "${PRPLCLAIM_CI.damageflag}",
+            "${PRPLCLAIM_CI.endcasedate}",
+            "${PRPLCLAIM_CI.recancelflag}",
+            "${PRPLCLAIM_CI.claimdate}"
+          ]
+        }
+      },
+      {
+        "alias":"claim_money",
+        "specialHandle":{
+          "handleName":"CalculateClaimMoneyHandler",
+          "parameters":[
+            "${PRPLCLAIM_BI.sumclaim}",
+            "${PRPLCLAIM_CI.sumclaim}"
+          ]
+        }
+      },
+      {
+        "alias":"less1wType",
+        "specialHandle":{
+          "handleName":"CalculateClaimMoneyLess1WHandler",
+          "parameters":[
+            "${claim_money}"
+          ]
+        }
+      }
+    ],
+    "rowKey":[
+      "${md5registno}",
+      "${PRPLREGIST.registno}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLMBUSI.PRPLREGIST",
+      "alias": "PRPLREGIST"
+    },
+    "relations": [
+      {
+        "sourceTableName": "CLMBUSI.PRPLACCIDENTCASERELATED",
+        "relationType": "inner",
+        "alias": "PRPLACCIDENTCASERELATED",
+        "on": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${PRPLREGIST.registno}",
+                "rightCondition": "${PRPLACCIDENTCASERELATED.registno}"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "sourceTableName": "CLMBUSI.PRPLACCIDENTCHECK",
+        "relationType": "inner",
+        "alias": "PRPLACCIDENTCHECK",
+        "on": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${PRPLACCIDENTCASERELATED.accidentno}",
+                "rightCondition": "${PRPLACCIDENTCHECK.accidentno}"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "sourceTableName": "CLMBUSI.PRPDUSER",
+        "relationType": "inner",
+        "alias": "PRPDUSER",
+        "on": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${PRPLACCIDENTCHECK.checkercode}",
+                "rightCondition": "${PRPDUSER.usercode}"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "sourceTableName": "CLMBUSI.PRPLCLAIM",
+        "relationType": "left",
+        "alias": "PRPLCLAIM_BI",
+        "on": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${PRPLREGIST.registno}",
+                "rightCondition": "${PRPLCLAIM_BI.registno}"
+              }
+            }
+          ]
+        },
+        "filter": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${PRPLCLAIM_BI.damageflag}",
+                "rightCondition": "BI"
+              }
+            },
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${PRPLCLAIM_BI.recancelflag}",
+                "rightCondition": ""
+              }
+            },
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${PRPLCLAIM_BI.endcasedate}",
+                "rightCondition": ""
+              }
+            }
+          ]
+        }
+      },
+      {
+        "sourceTableName": "CLMBUSI.PRPLCLAIM",
+        "relationType": "left",
+        "alias": "PRPLCLAIM_CI",
+        "on": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${PRPLREGIST.registno}",
+                "rightCondition": "${PRPLCLAIM_CI.registno}"
+              }
+            }
+          ]
+        },
+        "filter": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${PRPLCLAIM_CI.damageflag}",
+                "rightCondition": "CI"
+              }
+            },
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${PRPLCLAIM_CI.recancelflag}",
+                "rightCondition": ""
+              }
+            },
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${PRPLCLAIM_CI.endcasedate}",
+                "rightCondition": ""
+              }
+            }
+          ]
+        }
+      },
+      {
+        "sourceTableName": "CLMBUSI.PRPLCLAIMLOSS_SIGN",
+        "relationType": "left",
+        "alias": "PRPLCLAIMLOSS_SIGN_BI",
+        "on": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${PRPLCLAIM_BI.claimno}",
+                "rightCondition": "${PRPLCLAIMLOSS_SIGN_BI.claimno}"
+              }
+            },
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${PRPLCLAIM_BI.registno}",
+                "rightCondition": "${PRPLCLAIMLOSS_SIGN_BI.registno}"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "sourceTableName": "CLMBUSI.PRPLCLAIMLOSS_SIGN",
+        "relationType": "left",
+        "alias": "PRPLCLAIMLOSS_SIGN_CI",
+        "on": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${PRPLCLAIM_CI.claimno}",
+                "rightCondition": "${PRPLCLAIMLOSS_SIGN_CI.claimno}"
+              }
+            },
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${PRPLCLAIM_CI.registno}",
+                "rightCondition": "${PRPLCLAIMLOSS_SIGN_CI.registno}"
+              }
+            }
+          ]
+        }
+      }
+    ],
+
+    "columnList": [
+      {
+        "srcColumnName":"${less1wType}",
+        "dstColumnName":"less1wType",
+        "validate":"",
+        "priority":""
+      },
+      {
+        "srcColumnName":"${claim_type}",
+        "dstColumnName":"claim_type",
+        "validate":"",
+        "priority":""
+      },
+      {
+        "srcColumnName":"${claim_money}",
+        "dstColumnName":"claim_money",
+        "validate":"",
+        "priority":""
+      },
+      {
+        "srcColumnName":"${PRPLREGIST.registno}",
+        "dstColumnName":"registno",
+        "validate":"",
+        "priority":""
+      },
+      {
+        "srcColumnName":"${PRPLREGIST.comcode}",
+        "dstColumnName":"comcode",
+        "validate":"",
+        "priority":""
+      },
+      {
+        "srcColumnName":"${PRPLREGIST.casetp}",
+        "dstColumnName":"casetp",
+        "validate":"",
+        "priority":""
+      },
+      {
+        "srcColumnName":"${PRPLACCIDENTCHECK.checkercode}",
+        "dstColumnName":"survey_user_code",
+        "validate":"",
+        "priority":""
+      },
+      {
+        "srcColumnName":"${PRPDUSER.username}",
+        "dstColumnName":"survey_user_name",
+        "validate":"",
+        "priority":""
+      },
+      {
+        "srcColumnName":"${PRPDUSER.mobile}",
+        "dstColumnName":"mobile",
+        "validate":"",
+        "priority":""
+      },
+      {
+        "srcColumnName":"${claim_date}",
+        "dstColumnName":"claimdate",
+        "validate":"",
+        "priority":""
+      },
+      {
+        "srcColumnName":"${PRPLCLAIM_BI.claimno}",
+        "dstColumnName":"bi_claimno",
+        "validate":"",
+        "priority":""
+      },
+      {
+        "srcColumnName":"${PRPLCLAIM_CI.claimno}",
+        "dstColumnName":"ci_claimno",
+        "validate":"",
+        "priority":""
+      }
+    ]
+  }
+]

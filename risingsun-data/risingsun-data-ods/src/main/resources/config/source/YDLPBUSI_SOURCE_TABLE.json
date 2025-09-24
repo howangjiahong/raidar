@@ -1,0 +1,105 @@
+[
+  {
+    "tableName": "MC_SURVEY_USER_SIGN_LOG",
+    "rowkeyCols": [
+      "survey_user_sign_log_id"
+    ],
+    "md5Cols": [
+      "survey_user_sign_log_id"
+    ],
+    "indexTables": [
+      {
+        "alias": "INDEX_1",
+        "isUnique": false,
+        "keyCols": [
+          "survey_user_code"
+        ],
+        "md5Cols": [
+          "survey_user_code"
+        ]
+      }
+    ]
+  },
+  {
+    "tableName": "MAX_MC_SURVEY_USER_SIGN_LOG",
+    "rowkeyCols": [
+      "survey_user_code"
+    ],
+    "md5Cols": [
+      "survey_user_code"
+    ]
+  },
+  {
+    "tableName": "MAX_MC_SURVEY_USER_SIGN_LOG_LICENSE_NO",
+    "rowkeyCols": [
+      "license_no"
+    ],
+    "md5Cols": [
+      "license_no"
+    ],
+    "indexTables": [
+      {
+        "alias": "INDEX_1",
+        "isUnique": false,
+        "keyCols": [
+          "survey_user_code"
+        ],
+        "md5Cols": [
+          "survey_user_code"
+        ]
+      }
+    ]
+  },
+  {
+    "tableName": "MC_CASE_TASK",
+    "rowkeyCols": [
+      "case_task_id"
+    ],
+    "md5Cols": [
+      "case_task_id"
+    ],
+    "indexTables": [
+      {
+        "alias": "INDEX_1",
+        "isUnique": false,
+        "keyCols": [
+          "regist_no"
+        ],
+        "md5Cols": [
+          "regist_no"
+        ]
+      }
+    ]
+
+  },
+  {
+    "tableName": "MAX_MC_CASE_TASK",
+    "rowkeyCols": [
+      "regist_no"
+    ],
+    "md5Cols": [
+      "regist_no"
+    ]
+  },
+  {
+    "tableName": "MC_SURVEY_USER_GPS",
+    "rowkeyCols": [
+      "survey_user_gps_id"
+    ],
+    "md5Cols": [
+      "survey_user_gps_id"
+    ],
+    "indexTables": [
+      {
+        "alias": "INDEX_1",
+        "isUnique": false,
+        "keyCols": [
+          "survey_user_code"
+        ],
+        "md5Cols": [
+          "survey_user_code"
+        ]
+      }
+    ]
+  }
+]

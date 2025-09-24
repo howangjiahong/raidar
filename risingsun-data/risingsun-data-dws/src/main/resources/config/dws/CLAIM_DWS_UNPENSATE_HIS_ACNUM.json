@@ -1,0 +1,54 @@
+[
+  {
+    "targetTableName": "CLAIM_DWS_UNPENSATE_HIS_ACNUM",
+    "order": "1",
+    "combinationMap": [
+      {
+        "alias":"md5ComCode",
+        "specialHandle":{
+          "handleName":"Md5Handler",
+          "parameters":[
+            "${CLAIM_DWD_APPROVED_UNADJUSTED.comcode}"
+          ]
+        }
+      }
+    ],
+    "rowKey":[
+      "${md5ComCode}",
+      "${CLAIM_DWD_APPROVED_UNADJUSTED.comcode}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_APPROVED_UNADJUSTED",
+      "alias": "CLAIM_DWD_APPROVED_UNADJUSTED"
+    },
+    "where":{
+      "operatorSymbol":"and",
+      "conditionList":[
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "<>",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_APPROVED_UNADJUSTED.sumlossapproval}",
+            "rightCondition": ""
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "1",
+        "dstColumnName": "regist_num",
+        "accumulativeTag": "true"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_APPROVED_UNADJUSTED.comcode}",
+        "dstColumnName": "comcode",
+        "accumulativeTag": "false"
+      }
+    ]
+  }
+]

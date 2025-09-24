@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sec>
+<sql order="2" system="" type="noloop" stage="select data" params="tableName:OBD_GPS_MONITOR,topic:ZHLP_T00201_DEV">
+select
+concat_ws('|',stat_dt,stat_dt_hh) as key
+,stat_dt
+,stat_dt_hh
+,stat_num_amt
+,etl_stat_cd as operationType
+,etl_sys_cd
+,etl_job
+,etl_src
+,etl_inst_dttm
+,etl_upd_dttm
+,concat(unix_timestamp(current_timestamp(),'yyyy-MM-dd'),'000') as rowlock
+from CH_ZYY_ZHLP_DEV.OBD_GPS_MONITOR where part_zone = date_format(current_timestamp(),'yyyyMMdd')
+</sql>
+</sec>

@@ -1,0 +1,145 @@
+[
+  {
+    "sourceSystem": "CLMBUSI",
+    "targetTableName": "CLAIM_DWD_APPROVED_CLM_MONY",
+    "order": "1",
+    "targetScn":[
+      "PRPLREGIST",
+      "PRPLCOMPENSATE"
+    ],
+    "combinationMap": [
+      {
+        "alias":"md5Compensateno",
+        "specialHandle":{
+          "handleName":"Md5Handler",
+          "parameters":[
+            "${PRPLCOMPENSATE.compensateno}"
+          ]
+        }
+      }
+    ],
+    "rowKey":[
+      "${md5Compensateno}",
+      "${PRPLCOMPENSATE.compensateno}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLMBUSI.PRPLREGIST",
+      "alias": "PRPLREGIST"
+    },
+    "relations": [
+      {
+        "sourceTableName": "CLMBUSI.PRPLCOMPENSATE",
+        "relationType": "inner",
+        "alias": "PRPLCOMPENSATE",
+        "on": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${PRPLREGIST.registno}",
+                "rightCondition": "${PRPLCOMPENSATE.registno}"
+              }
+            }
+          ]
+        },
+        "filter": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "in",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${PRPLCOMPENSATE.underwriteflag}",
+                "rightCondition": "1,3"
+              }
+            },
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${PRPLCOMPENSATE.validstatus}",
+                "rightCondition": ""
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "columnList": [
+      {
+        "srcColumnName":"${PRPLCOMPENSATE.registno}",
+        "dstColumnName":"registno",
+        "validate":"",
+        "priority":""
+      },
+      {
+        "srcColumnName":"${PRPLCOMPENSATE.claimno}",
+        "dstColumnName":"claimno",
+        "validate":"",
+        "priority":""
+      },
+      {
+        "srcColumnName":"${PRPLCOMPENSATE.compensateno}",
+        "dstColumnName":"compensateno",
+        "validate":"",
+        "priority":""
+      },
+      {
+        "srcColumnName":"${PRPLCOMPENSATE.underwriteenddate}",
+        "dstColumnName":"underwriteenddate",
+        "validate":"",
+        "priority":""
+      },
+      {
+        "srcColumnName":"${PRPLCOMPENSATE.sumpaid}",
+        "dstColumnName":"sumpaid",
+        "validate":"",
+        "priority":""
+      },
+      {
+        "srcColumnName":"${PRPLCOMPENSATE.underwritecode}",
+        "dstColumnName":"underwritecode",
+        "validate":"",
+        "priority":""
+      },
+      {
+        "srcColumnName":"${PRPLREGIST.comcode}",
+        "dstColumnName":"comcode",
+        "validate":"",
+        "priority":""
+      },
+      {
+        "srcColumnName":"${PRPLCOMPENSATE.endcompensateflag}",
+        "dstColumnName":"endcompensateflag",
+        "validate":"",
+        "priority":""
+      },
+      {
+        "srcColumnName":"${PRPLCOMPENSATE.compensatemode}",
+        "dstColumnName":"compensatemode",
+        "validate":"",
+        "priority":""
+      },
+      {
+        "srcColumnName":"${PRPLCOMPENSATE.recancelflag}",
+        "dstColumnName":"recancelflag",
+        "validate":"",
+        "priority":""
+      }
+    ]
+  }
+]

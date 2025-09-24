@@ -1,0 +1,3 @@
+[
+{"owner":"P09AUTOOWNER","tranid":"361132523970977726","loaderTime":"2020-08-15 10:37:14.969","columnNum":"5","opTs":"2020-08-15 10:37:14.959","operationType":"I","PRIORITY":"A00","afterColumnList":[{"is_released":"Y","classcode":"","insert_time":"2020-08-12 00:45:10.0","product_code":"ZBM","product_name":"道路危险货物承运人责任险"}],"seqid":"0","tableName":"PRD_INSURERISK_OLD","scn":"2020-08-15 10:37:14.959","rowid":"AAArcyAOPAAL9leAAy"}
+]

@@ -1,0 +1,17 @@
+[  {
+  "owner": "CLMBUSI",
+  "tableName": "PRPLREGIST",
+  "loaderTime": "2020-08-15 11:29:28.849",
+  "opTs": "2020-08-15 11:29:28.849",
+  "operationType": "I",
+  "PRIORITY": "A00",
+  "seqid": "0",
+  "scn": "1597462169980",
+  "columnNum": "1",
+  "afterColumnList": [
+    {
+      "registno": "26006983900",
+      "comcode":"11111111"
+    }
+  ]
+}]

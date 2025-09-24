@@ -1,0 +1,399 @@
+[
+  {
+    "sourceSystem": "OMCC",
+    "targetTableName": "CLAIM_DWD_CC_GD_REGISTNO_INFO",
+    "order": "1",
+    "targetScn": [
+      "MIDDLE_CC_GD_REGISTNO",
+      "MAX_CC_GD_REGISTNO_CB"
+    ],
+    "combinationMap": [
+      {
+        "alias": "md5key",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${MIDDLE_CC_GD_REGISTNO.regist_no}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5key}",
+      "${MIDDLE_CC_GD_REGISTNO.regist_no}",
+      "${MAX_CC_GD_REGISTNO_CB.call_request}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "OMCC.MIDDLE_CC_GD_REGISTNO",
+      "alias": "MIDDLE_CC_GD_REGISTNO"
+    },
+    "relations": [
+      {
+        "sourceTableName": "OMCC.MAX_CC_GD_REGISTNO",
+        "relationType": "inner",
+        "alias": "MAX_CC_GD_REGISTNO_CB",
+        "on": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${MAX_CC_GD_REGISTNO_CB.regist_no}",
+                "rightCondition": "${MIDDLE_CC_GD_REGISTNO.regist_no}"
+              }
+            },
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${MAX_CC_GD_REGISTNO_CB.call_request}",
+                "rightCondition": "${MIDDLE_CC_GD_REGISTNO.CB_call_request}"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "<>",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${MAX_CC_GD_REGISTNO_CB.subcomcode2}",
+            "rightCondition": ""
+          }
+        },
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${MIDDLE_CC_GD_REGISTNO.is_CB}",
+            "rightCondition": "1"
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${MIDDLE_CC_GD_REGISTNO.regist_no}",
+        "dstColumnName": "regist_no",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MIDDLE_CC_GD_REGISTNO.risk_code}",
+        "dstColumnName": "risk_code",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MAX_CC_GD_REGISTNO_CB.subcomcode2}",
+        "dstColumnName": "comcode",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MIDDLE_CC_GD_REGISTNO.is_CB}",
+        "dstColumnName": "is_CB",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MIDDLE_CC_GD_REGISTNO.is_CB_ZL}",
+        "dstColumnName": "is_CB_ZL",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MAX_CC_GD_REGISTNO_CB.gd_insert_day}",
+        "dstColumnName": "max_cb_time",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MIDDLE_CC_GD_REGISTNO.cb_times_num}",
+        "dstColumnName": "cb_times_num",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MIDDLE_CC_GD_REGISTNO.is_more_3_cb}",
+        "dstColumnName": "is_more_3_cb",
+        "validate": "",
+        "priority": ""
+      }
+    ]
+  },
+  {
+    "sourceSystem": "OMCC",
+    "targetTableName": "CLAIM_DWD_CC_GD_REGISTNO_INFO",
+    "order": "2",
+    "targetScn": [
+      "MIDDLE_CC_GD_REGISTNO",
+      "MAX_CC_GD_REGISTNO_BY"
+    ],
+    "combinationMap": [
+      {
+        "alias": "md5key",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${MIDDLE_CC_GD_REGISTNO.regist_no}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5key}",
+      "${MIDDLE_CC_GD_REGISTNO.regist_no}",
+      "${MAX_CC_GD_REGISTNO_BY.call_request}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "OMCC.MIDDLE_CC_GD_REGISTNO",
+      "alias": "MIDDLE_CC_GD_REGISTNO"
+    },
+    "relations": [
+      {
+        "sourceTableName": "OMCC.MAX_CC_GD_REGISTNO",
+        "relationType": "inner",
+        "alias": "MAX_CC_GD_REGISTNO_BY",
+        "on": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${MAX_CC_GD_REGISTNO_BY.regist_no}",
+                "rightCondition": "${MIDDLE_CC_GD_REGISTNO.regist_no}"
+              }
+            },
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${MAX_CC_GD_REGISTNO_BY.call_request}",
+                "rightCondition": "${MIDDLE_CC_GD_REGISTNO.BY_call_request}"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "<>",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${MAX_CC_GD_REGISTNO_BY.subcomcode2}",
+            "rightCondition": ""
+          }
+        },
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${MIDDLE_CC_GD_REGISTNO.is_BY}",
+            "rightCondition": "1"
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${MIDDLE_CC_GD_REGISTNO.regist_no}",
+        "dstColumnName": "regist_no",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MIDDLE_CC_GD_REGISTNO.risk_code}",
+        "dstColumnName": "risk_code",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MAX_CC_GD_REGISTNO_BY.subcomcode2}",
+        "dstColumnName": "comcode",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MIDDLE_CC_GD_REGISTNO.is_BY}",
+        "dstColumnName": "is_BY",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MIDDLE_CC_GD_REGISTNO.is_BY_ZL}",
+        "dstColumnName": "is_BY_ZL",
+        "validate": "",
+        "priority": ""
+      }
+    ]
+  },
+  {
+    "sourceSystem": "OMCC",
+    "targetTableName": "CLAIM_DWD_CC_GD_REGISTNO_INFO",
+    "order": "3",
+    "targetScn": [
+      "MIDDLE_CC_GD_REGISTNO",
+      "MAX_CC_GD_REGISTNO_TS"
+    ],
+    "combinationMap": [
+      {
+        "alias":"md5key",
+        "specialHandle":{
+          "handleName":"Md5Handler",
+          "parameters":[
+            "${MIDDLE_CC_GD_REGISTNO.regist_no}"
+          ]
+        }
+      }
+    ],
+    "rowKey":[
+      "${md5key}",
+      "${MIDDLE_CC_GD_REGISTNO.regist_no}",
+      "${MAX_CC_GD_REGISTNO_TS.call_request}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "OMCC.MIDDLE_CC_GD_REGISTNO",
+      "alias": "MIDDLE_CC_GD_REGISTNO"
+    },
+    "relations": [
+      {
+        "sourceTableName": "OMCC.MAX_CC_GD_REGISTNO",
+        "relationType": "inner",
+        "alias": "MAX_CC_GD_REGISTNO_TS",
+        "on": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${MAX_CC_GD_REGISTNO_TS.regist_no}",
+                "rightCondition": "${MIDDLE_CC_GD_REGISTNO.regist_no}"
+              }
+            },
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${MAX_CC_GD_REGISTNO_TS.call_request}",
+                "rightCondition": "${MIDDLE_CC_GD_REGISTNO.TS_call_request}"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "where":{
+      "operatorSymbol":"and",
+      "conditionList":[
+        {
+          "conditionType":"simple",
+          "conditionContext":{
+            "expression":{
+              "expressionType":"<>",
+              "dataType":"String",
+              "formatter":""
+            },
+            "leftCondition":"${MAX_CC_GD_REGISTNO_TS.subcomcode2}",
+            "rightCondition":""
+          }
+        },
+        {
+          "conditionType":"simple",
+          "conditionContext":{
+            "expression":{
+              "expressionType":"=",
+              "dataType":"String",
+              "formatter":""
+            },
+            "leftCondition":"${MIDDLE_CC_GD_REGISTNO.is_TS}",
+            "rightCondition":"1"
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${MIDDLE_CC_GD_REGISTNO.regist_no}",
+        "dstColumnName": "regist_no",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName":"${MIDDLE_CC_GD_REGISTNO.risk_code}",
+        "dstColumnName":"risk_code",
+        "validate":"",
+        "priority":""
+      },
+      {
+        "srcColumnName":"${MAX_CC_GD_REGISTNO_TS.subcomcode2}",
+        "dstColumnName":"comcode",
+        "validate":"",
+        "priority":""
+      },
+      {
+        "srcColumnName": "${MIDDLE_CC_GD_REGISTNO.is_TS}",
+        "dstColumnName": "is_TS",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MIDDLE_CC_GD_REGISTNO.is_TS_ZL}",
+        "dstColumnName": "is_TS_ZL",
+        "validate": "",
+        "priority": ""
+      }
+    ]
+  }
+]
+

@@ -1,0 +1,33 @@
+[
+
+  {
+    "owner": "P09AUTOOWNER",
+    "tranid": "361132523970977726",
+    "loaderTime": "2020-08-15 10:37:14.969",
+    "columnNum": "10",
+    "opTs": "2020-08-15 10:37:14.959",
+    "operationType": "U",
+    "PRIORITY": "A01",
+    "afterColumnList": [
+      {
+        "registno": "100001",
+        "licenseno": "皖77N01",
+        "vfield34": "皖77N01",
+        "starttime": "2020-05-05 00:00:00",
+        "inbox": "1100001",
+        "businesskey": "bus00000001",
+        "registno": "100001",
+        "taskcatalog": "CarLossApproval",
+        "cancel": "0",
+        "taskid": "00001",
+        "tasktype": "PersonTrace",
+        "vfield32": "1"
+
+      }
+    ],
+    "seqid": "0",
+    "tableName": "T_EDF_TASK",
+    "scn": "2020-08-15 10:37:14.959",
+    "rowid": "AAArcyAOPAAL9leAAy"
+  }
+]

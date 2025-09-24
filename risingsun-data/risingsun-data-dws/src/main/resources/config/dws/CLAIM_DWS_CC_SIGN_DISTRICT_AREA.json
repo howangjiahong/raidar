@@ -1,0 +1,72 @@
+[
+  {
+    "targetTableName": "CLAIM_DWS_CC_SIGN_DISTRICT_AREA",
+    "order": "1",
+    "combinationMap": [
+      {
+        "alias": "md5Key",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${CLAIM_DWD_SURVEYOR_SIGN.province_code}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5Key}",
+      "${CLAIM_DWD_SURVEYOR_SIGN.province_code}",
+      "${CLAIM_DWD_SURVEYOR_SIGN.city_code}",
+      "${CLAIM_DWD_SURVEYOR_SIGN.district_code}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_SURVEYOR_SIGN",
+      "alias": "CLAIM_DWD_SURVEYOR_SIGN"
+    },
+    "where":{
+      "operatorSymbol":"and",
+      "conditionList":[
+        {
+          "conditionType":"simple",
+          "conditionContext":{
+            "expression":{
+              "expressionType":"=",
+              "dataType":"String",
+              "formatter":""
+            },
+            "leftCondition":"${CLAIM_DWD_SURVEYOR_SIGN.online_status}",
+            "rightCondition":"1"
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "1",
+        "dstColumnName": "online_num",
+        "accumulativeTag": "true"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_SURVEYOR_SIGN.province_code}",
+        "dstColumnName": "province_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_SURVEYOR_SIGN.city_code}",
+        "dstColumnName": "city_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_SURVEYOR_SIGN.district_code}",
+        "dstColumnName": "district_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_SURVEYOR_SIGN.duty_day}",
+        "dstColumnName": "online_day",
+        "isProfixDwsColumn": true,
+        "accumulativeTag": "false"
+      }
+    ]
+  }
+]

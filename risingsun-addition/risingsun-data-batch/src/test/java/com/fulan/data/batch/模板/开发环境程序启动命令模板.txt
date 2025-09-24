@@ -1,0 +1,14 @@
+---------------开发环境启动命令
+nohup spark-submit \
+--class com.fulan.data.batch.executor.StartApplication \
+--keytab /ccic-lp/bigdata_zhlp.keytab \
+--principal bigdata_zhlp \
+--conf spark.streaming.kafka.maxRatePerPartition=1 \
+--master local[4] \
+--driver-memory 3G \
+--executor-memory 1G \
+--num-executors 2 \
+--executor-cores 1 \
+--files ../config/hbase-config.properties,../config/kafka-config.properties,../config/constants.properties,../config/ENUM_sftp-to-hdfs.json,../config/DateRegFormat.json \
+--jars ../lib/spring-beans-4.3.10.RELEASE.jar,../lib/spring-context-4.3.10.RELEASE.jar,../lib/fastjson-1.2.68.jar,../lib/myself.jar,../lib/spring-core-4.3.10.RELEASE.jar,../lib/datanucleus-rdbms-3.2.9.jar,../lib/datanucleus-core-3.2.10.jar,../lib/datanucleus-api-jdo-3.2.6.jar,../lib/kafka_2.11-2.2.1.jar,../lib/kafka-clients-2.2.1.jar,../lib/dom4j-1.6.1.jar,../lib/hive-hbase-handler-3.1.2.jar \
+ ../deploy/risingsun-data-batch-1.0.0-SNAPSHOT.jar -e pro -s OnlineSurveyVehicle -p ./xml -f test.xml -n testname>../logs/BIGDATA_ZHLP_CCIC_SYS0001_real_time_v8.log 2>&1 &

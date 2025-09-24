@@ -1,0 +1,23 @@
+[
+  {
+    "tableName": "PRPDUSER",
+    "owner": "CLMBUSI",
+    "tranid": "361132523970977726",
+    "loaderTime": "2020-09-10 13:15:05.262",
+    "columnNum": "3",
+    "opTs": "20200920131505262",
+    "operationType": "I",
+    "PRIORITY": "A00",
+    "afterColumnList": [
+      {
+        "usercode": "8000862651",
+        "username": "李勋",
+        "comcode": "52010551",
+        "mobile": "1388888888888"
+      }
+    ],
+    "seqid": "0",
+    "scn": "2020092013150526899999999999999999",
+    "rowid": "AAArcyAOPAAL9leAAy"
+  }
+]

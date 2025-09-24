@@ -1,0 +1,54 @@
+[
+  {
+    "targetTableName": "CLAIM_DWS_RPLOSS_DELAY_CARNUM",
+    "order": "1",
+    "combinationMap": [
+      {
+        "alias": "md5",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${CLAIM_DWD_RPLOSS_DELAY_CARINFO.comcode}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5}",
+      "${CLAIM_DWD_RPLOSS_DELAY_CARINFO.comcode}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_RPLOSS_DELAY_CARINFO",
+      "alias": "CLAIM_DWD_RPLOSS_DELAY_CARINFO"
+    },
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "<>",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_RPLOSS_DELAY_CARINFO.comcode}",
+            "rightCondition": ""
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "1",
+        "dstColumnName": "task_num",
+        "accumulativeTag": "true"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RPLOSS_DELAY_CARINFO.comcode}",
+        "dstColumnName": "comcode",
+        "accumulativeTag": "false"
+      }
+    ]
+  }
+]

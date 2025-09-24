@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sec>
+<sql order="1" system="" type="noloop" stage="select data" params="tableName:CLAIM_QUOTA_MODEL_RULE_PERSON_REVERSE_LIST,topic:ZHLP_T00201_DEV">
+select
+md5(concat_ws('|',stat_dt,Regist_No,quota_type,Id,Scalp_Type,Rule_Cd)) as key
+,Stat_Dt
+,Regist_No
+,Loss_Aprv_No
+,Quota_Type
+,Stat_Num_Amt
+,Emp_No
+,Emp_Nm
+,Emp_Phone
+,Emp_Org_No
+,Id
+,Scalp_Type
+,Aprv_Ed_Dt
+,License_No
+,Injured_Nm
+,Item_No
+,Inserthis_Dttm
+,Operaterhis_Dttm
+,Rule_Nm
+,Rule_Cd
+,Org_No_1
+,Org_No_2
+,Org_No_3
+,Org_No_4
+,Org_No_5
+,Org_No_6
+,Prvc_Cd
+,City_Cd
+,Coty_Cd
+,Etl_Stat_Cd as operationType
+,Etl_Sys_Cd
+,Etl_Job
+,Etl_Src
+,Etl_Inst_Dttm
+,Etl_Upd_Dttm
+,rowlock
+from CH_ZYY_ZHLP_DEV.tmp_CLAIM_QUOTA_MODEL_RULE_PERSON_REVERSE_LIST_send where part_zone = date_format(current_timestamp(),'yyyyMMdd')
+</sql>
+</sec>

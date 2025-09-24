@@ -1,0 +1,29 @@
+[
+{
+	"owner": "mobileclaim",
+	"tableName": "mc_survey_user_sign_log",
+	"loaderTime": "2020-11-29 23:16:56",
+	"opTs": "2020-11-29 23:16:56",
+	"operationType": "I",
+	"PRIORITY": "A00",
+	"seqid": "0",
+	"scn": "1606663016813",
+	"rowid": "",
+	"tranid": "",
+	"columnNum": "1",
+	"afterColumnList": [{
+			"survey_user_sign_log_id": "879590",
+			"survey_user_name": "徐赛宏",
+			"survey_user_code": "8000860832",
+			"lng": "115.874464",
+			"lat": "28.832108",
+			"location": "江西省南昌市新建区昌九高速靠近新建区公安局交警大队乐化中队",
+			"data_json": "",
+			"sign_status": "0",
+			"license_no": "",
+			"create_time": "2020-11-29 23:16:56"
+		}
+	]
+}
+
+]

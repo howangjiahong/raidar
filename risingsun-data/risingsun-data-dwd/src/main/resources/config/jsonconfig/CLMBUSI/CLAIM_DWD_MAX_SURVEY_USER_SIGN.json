@@ -1,0 +1,167 @@
+[
+  {
+    "sourceSystem": "CLMBUSI",
+    "targetTableName": "CLAIM_DWD_MAX_SURVEY_USER_SIGN",
+    "order": "1",
+    "targetScn": [
+      "MAX_MC_SURVEY_USER_SIGN_LOG",
+      "PRPDUSER",
+      "MAX_T_EDF_TASK_INBOX"
+    ],
+    "combinationMap": [
+      {
+        "alias": "md5usercode",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${PRPDUSER.usercode}"
+          ]
+        }
+      },
+      {
+        "alias": "online_sign_status",
+        "specialHandle": {
+          "handleName": "EnmuContainHandler",
+          "parameters": [
+            "1,3",
+            "${PRPDUSER.signstatus}",
+            "1",
+            "0"
+          ]
+        }
+      },
+      {
+        "alias": "sign_time",
+        "specialHandle": {
+          "handleName": "SignTimeCompareHandler",
+          "parameters": [
+            "${MAX_MC_SURVEY_USER_SIGN_LOG.create_time}",
+            "${PRPDUSER.operatetimeforhis}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5usercode}",
+      "${PRPDUSER.usercode}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLMBUSI.PRPDUSER",
+      "alias": "PRPDUSER"
+    },
+    "relations": [
+      {
+        "sourceTableName": "YDLPBUSI.MAX_MC_SURVEY_USER_SIGN_LOG",
+        "relationType": "left",
+        "alias": "MAX_MC_SURVEY_USER_SIGN_LOG",
+        "on": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${PRPDUSER.usercode}",
+                "rightCondition": "${MAX_MC_SURVEY_USER_SIGN_LOG.survey_user_code}"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "sourceTableName": "CLMBUSI.MAX_T_EDF_TASK_INBOX",
+        "relationType": "left",
+        "alias": "MAX_T_EDF_TASK_INBOX",
+        "on": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${MAX_T_EDF_TASK_INBOX.inbox}",
+                "rightCondition": "${MAX_MC_SURVEY_USER_SIGN_LOG.survey_user_code}"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "columnList": [
+      {
+        "srcColumnName": "${PRPDUSER.usercode}",
+        "dstColumnName": "survey_user_code",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${PRPDUSER.username}",
+        "dstColumnName": "survey_user_name",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${PRPDUSER.comcode}",
+        "dstColumnName": "comcode",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${sign_time}",
+        "dstColumnName": "sign_time",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MAX_T_EDF_TASK_INBOX.createtime}",
+        "dstColumnName": "last_task_time",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MAX_MC_SURVEY_USER_SIGN_LOG.lng}",
+        "dstColumnName": "longitude",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MAX_MC_SURVEY_USER_SIGN_LOG.lat}",
+        "dstColumnName": "latitude",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${PRPDUSER.mobile}",
+        "dstColumnName": "mobile",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MAX_MC_SURVEY_USER_SIGN_LOG.sign_status}",
+        "dstColumnName": "sign_status",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${PRPDUSER.signstatus}",
+        "dstColumnName": "online_sign_status_original",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${online_sign_status}",
+        "dstColumnName": "online_sign_status",
+        "validate": "",
+        "priority": ""
+      }
+    ]
+  }
+]

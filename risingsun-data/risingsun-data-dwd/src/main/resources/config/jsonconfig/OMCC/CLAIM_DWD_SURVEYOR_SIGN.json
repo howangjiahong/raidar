@@ -1,0 +1,175 @@
+[
+  {
+    "sourceSystem": "OMCC",
+    "targetTableName": "CLAIM_DWD_SURVEYOR_SIGN",
+    "order": "1",
+    "targetScn": [
+      "CC_SURVEYOR_WORK_DUTYAREA",
+      "MAX_CC_APP_CLAIM_SIGN",
+      "MAX_CC_ONLINE_CLAIM_SIGN"
+    ],
+    "combinationMap": [
+      {
+        "alias": "md5Key",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${MAX_CC_APP_CLAIM_SIGN.surveyor_code}"
+          ]
+        }
+      },
+      {
+        "alias": "onlineStatus",
+        "specialHandle": {
+          "handleName": "CcOnlineStatusHandler",
+          "parameters": [
+            "${MAX_CC_APP_CLAIM_SIGN.operate_type}",
+            "${MAX_CC_ONLINE_CLAIM_SIGN.operate_type}"
+          ]
+        }
+      },
+      {
+        "alias": "onlineUserCode",
+        "specialHandle": {
+          "handleName": "CcOnlineUserCodeHandler",
+          "parameters": [
+            "${MAX_CC_APP_CLAIM_SIGN.surveyor_code}",
+            "${MAX_CC_ONLINE_CLAIM_SIGN.surveyor_code}"
+          ]
+        }
+      },
+      {
+        "alias": "onlineUserName",
+        "specialHandle": {
+          "handleName": "DecodeHandler",
+          "parameters": [
+            "",
+            "${MAX_CC_APP_CLAIM_SIGN.surveyor_name}",
+            "${MAX_CC_ONLINE_CLAIM_SIGN.surveyor_name}",
+            "${MAX_CC_APP_CLAIM_SIGN.surveyor_name}"
+          ]
+        }
+      },
+      {
+        "alias": "onlineTime",
+        "specialHandle": {
+          "handleName": "CcOnlineTimeHandler",
+          "parameters": [
+            "${MAX_CC_APP_CLAIM_SIGN.operate_time}",
+            "${MAX_CC_APP_CLAIM_SIGN.operate_type}",
+            "${MAX_CC_ONLINE_CLAIM_SIGN.operate_time}",
+            "${MAX_CC_ONLINE_CLAIM_SIGN.operate_type}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5Key}",
+      "${CC_SURVEYOR_WORK_DUTYAREA.surveyor_code}",
+      "${CC_SURVEYOR_WORK_DUTYAREA.duty_day}",
+      "${CC_SURVEYOR_WORK_DUTYAREA.district_code}",
+      "${CC_SURVEYOR_WORK_DUTYAREA.city_code}",
+      "${CC_SURVEYOR_WORK_DUTYAREA.province_code}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "OMCC.CC_SURVEYOR_WORK_DUTYAREA",
+      "alias": "CC_SURVEYOR_WORK_DUTYAREA"
+    },
+    "relations": [
+      {
+        "sourceTableName": "OMCC.MAX_CC_APP_CLAIM_SIGN",
+        "relationType": "left",
+        "alias": "MAX_CC_APP_CLAIM_SIGN",
+        "on": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${MAX_CC_APP_CLAIM_SIGN.surveyor_code}",
+                "rightCondition": "${CC_SURVEYOR_WORK_DUTYAREA.surveyor_code}"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "sourceTableName": "OMCC.MAX_CC_ONLINE_CLAIM_SIGN",
+        "relationType": "left",
+        "alias": "MAX_CC_ONLINE_CLAIM_SIGN",
+        "on": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${MAX_CC_ONLINE_CLAIM_SIGN.surveyor_code}",
+                "rightCondition": "${CC_SURVEYOR_WORK_DUTYAREA.surveyor_code}"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "columnList": [
+      {
+        "srcColumnName": "${onlineUserCode}",
+        "dstColumnName": "surveyor_code",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${onlineUserName}",
+        "dstColumnName": "surveyor_name",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${onlineTime}",
+        "dstColumnName": "online_time",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${onlineStatus}",
+        "dstColumnName": "online_status",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${CC_SURVEYOR_WORK_DUTYAREA.province_code}",
+        "dstColumnName": "province_code",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${CC_SURVEYOR_WORK_DUTYAREA.city_code}",
+        "dstColumnName": "city_code",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${CC_SURVEYOR_WORK_DUTYAREA.district_code}",
+        "dstColumnName": "district_code",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${CC_SURVEYOR_WORK_DUTYAREA.duty_day}",
+        "dstColumnName": "duty_day",
+        "validate": "",
+        "priority": ""
+      }
+    ]
+  }
+]

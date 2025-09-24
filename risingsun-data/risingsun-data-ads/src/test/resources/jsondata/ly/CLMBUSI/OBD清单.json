@@ -1,0 +1,23 @@
+[
+  {
+    "tableName": "PRPDUSER",
+    "owner": "OBD",
+    "tranid": "361132523970977726",
+    "loaderTime": "2020-09-10 13:15:05.262",
+    "columnNum": "11",
+    "opTs": "20200910131505262",
+    "operationType": "I",
+    "PRIORITY": "A00",
+    "afterColumnList": [
+      {
+        "username": "OBD",
+        "usercode": "OBD001",
+        "mobile": "1388888888888",
+        "comcode": "34011851"
+      }
+    ],
+    "seqid": "0",
+    "scn": "000000000011111",
+    "rowid": "AAArcyAOPAAL9leAAy"
+  }
+]

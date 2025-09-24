@@ -1,0 +1,46 @@
+[
+{
+  "owner": "omcc",
+  "loaderTime": "2021-02-04 15:57:38.835",
+  "tranid": "0",
+  "opTs": "2021-02-04 15:57:38.836",
+  "columnNum": 27,
+  "operationType": "I",
+  "PRIORITY": "A00",
+  "afterColumnList": [
+    {
+      "commit_timestamp": "2021-02-03 01:50:25",
+      "duty_day": "01,02,",
+      "orig_etl_systime": "2021-02-04 01:50:25",
+      "insert_time": "2020-11-12 22:46:20",
+      "remark": "宝坻区全区域",
+      "insert_user": "8000148439",
+      "line_id": "1",
+      "dml_type": "I",
+      "orig_etl_jobdate": "20210203",
+      "formdata_id": "3.0111222462022E19",
+      "data_status": "U",
+      "risk_code": "",
+      "is_night_shift": "1.0",
+      "surveyor_code": "8000764584",
+      "datainserttime": "2021-02-03 01:50:25",
+      "form_id": "0e5496a9-2884-4f21-b1e9-6ec1aa1d7b7a",
+      "end_time": "08:00:00",
+      "surveyor_id": "2.0000000000973658E19",
+      "owener_user": "",
+      "lastmodify_user": "8000148439",
+      "start_time": "08:00:00",
+      "self_claim": "0.0",
+      "lastmodify_time": "2020-11-12 22:46:20",
+      "skill_name": "查勘,定损,人伤",
+      "skill_id": "11,12,13",
+      "surveyor_name": "刘文泊",
+      "work_min": "0.0"
+    }
+  ],
+  "seqid": "0",
+  "tableName": "T_CCIC_SURVEYOR_WORK",
+  "scn": "1612425458836",
+  "rowid": "0"
+}
+]

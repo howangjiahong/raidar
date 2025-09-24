@@ -1,0 +1,122 @@
+[
+  {
+    "owner": "CLMBUSI",
+    "tableName": "PRPLREGIST",
+    "loaderTime": "2020-08-15 11:29:28.849",
+    "opTs": "2020-08-15 11:29:28.849",
+    "operationType": "I",
+    "PRIORITY": "A00",
+    "seqid": "0",
+    "scn": "1597462169980",
+    "columnNum": "1",
+    "afterColumnList": [
+      {
+        "policytype": "2",
+        "registno": "24REG0002",
+        "comcode": "33010000",
+        "allverifytime":"2020-08-15 11:29:28.849"
+      }
+    ]
+  },
+  {
+    "owner": "CLMBUSI",
+    "tableName": "PRPLCLAIM",
+    "loaderTime": "2020-08-15 11:29:28.849",
+    "opTs": "2020-08-15 11:29:28.849",
+    "operationType": "I",
+    "PRIORITY": "A00",
+    "seqid": "0",
+    "scn": "1617462169980",
+    "rowid": "",
+    "tranid": "",
+    "columnNum": "1",
+    "afterColumnList": [
+      {
+        "registno": "24REG0002",
+        "claimno": "24CLA000CI",
+        "sumclaim": "600.0",
+        "damageflag": "CI",
+        "endcasedate": ""
+      }
+    ]
+  },
+  {
+    "owner": "CLMBUSI",
+    "tableName": "PRPLCLAIM",
+    "loaderTime": "2020-08-15 11:29:28.849",
+    "opTs": "2020-08-15 11:29:28.849",
+    "operationType": "I",
+    "PRIORITY": "A00",
+    "seqid": "0",
+    "scn": "1617462169980",
+    "rowid": "",
+    "tranid": "",
+    "columnNum": "1",
+    "afterColumnList": [
+      {
+        "registno": "24REG0002",
+        "claimno": "24CLA0002BI",
+        "sumclaim": "500.0",
+        "damageflag": "BI",
+        "endcasedate": ""
+      }
+    ]
+  },
+  {
+    "owner": "CLMBUSI",
+    "tableName": "PRPLCLAIMLOSS",
+    "loaderTime": "2020-08-15 11:29:28.849",
+    "opTs": "2020-08-15 11:29:28.849",
+    "operationType": "I",
+    "PRIORITY": "A00",
+    "seqid": "0",
+    "scn": "1617462169980",
+    "rowid": "",
+    "tranid": "",
+    "columnNum": "1",
+    "afterColumnList": [
+      {
+        "registno": "24REG0002",
+        "claimno": "24CLA0002BI",
+        "damageflag": "BI",
+        "endcasedate": "",
+        "ID": "24h0002PRPLCLAIMLOSS",
+        "RISKCODE": "DEA",
+        "ITEMID": "189763644",
+        "LOSSFEETYPE": "0",
+        "ITEMKINDNO": "6",
+        "KINDCODE": "M",
+        "KINDNAME": "可选免赔额特约条款不计免赔",
+        "KINDTYPE": "BI",
+        "ITEMCODE": "",
+        "ITEMNAME": "",
+        "EXCHRATE": "1",
+        "CURRENCY": "CNY",
+        "DEDUCTIBLERATE": "20",
+        "INDEMNITYDUTYRATE": "100",
+        "SUMCLAIM": "300",
+        "ESTICHARGE": "",
+        "ESTILOSS": "2000",
+        "OPERATORCODE": "8000174048",
+        "ISHAND": "1",
+        "RECANCELFLAG": "",
+        "NONDEDUCTIBLE": "0",
+        "VESTKINDCODE": "A",
+        "ESTIMATESOURCE": "Check",
+        "REMARK": "查勘",
+        "ABSOLUTEVALUE": "0",
+        "FLAG": "1",
+        "VESTID": "",
+        "NEGATEFLAG": "",
+        "INPUTTIME": "2020-09-03 00:00:00",
+        "INSERTTIMEFORHIS": "2020-09-03 15:07:12",
+        "OPERATETIMEFORHIS": "2020-09-03 15:07:12",
+        "RECANCELNO": "",
+        "PASTSUMESTILOSS": "0",
+        "GOALESTILOSS": "2000",
+        "AUTOFLAG": "1",
+        "VERIFDAYS": ""
+      }
+    ]
+  }
+]

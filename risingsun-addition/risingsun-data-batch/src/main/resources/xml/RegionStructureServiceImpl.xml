@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sec>
+<sql order="1" system="" type="noloop" stage="select data" params="tableName:aaaa,topic:ZHLP_T001" >
+select 
+* 
+from ch_zjc.configbusi_t_pub_policy_region_cfg t 
+</sql>
+</sec> 
+

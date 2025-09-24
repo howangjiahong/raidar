@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sec>
+<sql order="1" system="" type="noloop" stage="select data" params="tableName:CLAIM_QUOTA_MODEL_PERSON_INJURY_LIST,topic:ZHLP_T00201_DEV">
+select
+concat_ws('|',stat_dt,quota_type,item_no) as key
+,stat_dt        
+,regist_no      
+,quota_type     
+,stat_num_amt   
+,emp_no         
+,emp_nm         
+,emp_phone      
+,emp_org_no     
+,aprv_ed_dt     
+,rules_desc     
+,injured_nm     
+,item_no        
+,license_no     
+,org_no_1       
+,org_no_2       
+,org_no_3       
+,org_no_4       
+,org_no_5       
+,org_no_6       
+,prvc_cd        
+,city_cd        
+,coty_cd        
+,etl_stat_cd  as operationType
+,etl_sys_cd     
+,etl_job        
+,etl_src        
+,etl_inst_dttm  
+,etl_upd_dttm      
+,rowlock            
+from CH_ZYY_ZHLP_DEV.CLAIM_QUOTA_MODEL_PERSON_INJURY_LIST where part_zone = '20210310'
+</sql>
+</sec>

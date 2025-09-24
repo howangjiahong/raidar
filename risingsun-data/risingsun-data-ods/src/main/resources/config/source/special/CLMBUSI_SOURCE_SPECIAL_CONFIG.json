@@ -1,0 +1,13 @@
+[
+  {
+    "specialConfigs": [
+      {
+        "handlerName": "enum",
+        "cols": [
+          "lossfeetype"
+        ]
+      }
+    ],
+    "tableName": "PRPLCLAIMLOSS"
+  }
+ ]

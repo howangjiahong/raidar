@@ -1,0 +1,109 @@
+[
+  {
+    "targetTableName": "CLAIM_DWS_ONLINE_CHECK_PPLNUM",
+    "order": "1",
+    "combinationMap": [
+      {
+        "alias": "md5_comcode",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${CLAIM_DWD_MAX_SURVEY_USER_SIGN.comcode}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5_comcode}",
+      "${CLAIM_DWD_MAX_SURVEY_USER_SIGN.comcode}"
+    ],
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_MAX_SURVEY_USER_SIGN.sign_status}",
+            "rightCondition": "1"
+          }
+        }
+      ]
+    },
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_MAX_SURVEY_USER_SIGN",
+      "alias": "CLAIM_DWD_MAX_SURVEY_USER_SIGN"
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${CLAIM_DWD_MAX_SURVEY_USER_SIGN.comcode}",
+        "dstColumnName": "comcode",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "1",
+        "dstColumnName": "online_num",
+        "accumulativeTag": "true"
+      }
+    ]
+  },
+  {
+    "targetTableName": "CLAIM_DWS_ONLINE_CHECK_PPLNUM",
+    "order": "2",
+    "combinationMap": [
+      {
+        "alias": "md5_comcode",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${CLAIM_DWD_MAX_SURVEY_USER_SIGN.comcode}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5_comcode}",
+      "${CLAIM_DWD_MAX_SURVEY_USER_SIGN.comcode}"
+    ],
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_MAX_SURVEY_USER_SIGN.online_sign_status}",
+            "rightCondition": "1"
+          }
+        }
+      ]
+    },
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_MAX_SURVEY_USER_SIGN",
+      "alias": "CLAIM_DWD_MAX_SURVEY_USER_SIGN"
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${CLAIM_DWD_MAX_SURVEY_USER_SIGN.comcode}",
+        "dstColumnName": "comcode",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "1",
+        "dstColumnName": "online2_num",
+        "accumulativeTag": "true"
+      }
+    ]
+  }
+]
+
+
+

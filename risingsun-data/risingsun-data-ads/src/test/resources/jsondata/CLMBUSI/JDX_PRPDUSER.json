@@ -1,0 +1,54 @@
+[
+  {
+    "owner": "P09AUTOOWNER",
+    "tranid": "361132523970977726",
+    "loaderTime": "2020-08-15 10:37:14.969",
+    "columnNum": "9",
+    "opTs": "2020-08-15 10:37:14.959",
+    "operationType": "I",
+    "PRIORITY": "A01",
+    "afterColumnList": [
+      {
+        "usercode":"1100001",
+        "username":"张飞虎",
+        "userename":"",
+        "password":"",
+        "seal":"",
+        "passwordsetdate":"",
+        "passwordexpiredate":"",
+        "oldusercode":"",
+        "comcode":"1100011"
+      }
+    ],
+    "seqid": "0",
+    "tableName": "PRPDUSER",
+    "scn": "2020-08-15 10:37:14.959",
+    "rowid": "AAArcyAOPAAL9leAAy"
+  },
+  {
+    "owner": "P09AUTOOWNER",
+    "tranid": "361132523970977726",
+    "loaderTime": "2020-08-15 10:37:14.969",
+    "columnNum": "9",
+    "opTs": "2020-08-15 10:37:14.959",
+    "operationType": "I",
+    "PRIORITY": "A00",
+    "afterColumnList": [
+      {
+        "usercode":"1100002",
+        "username":"张飞虎",
+        "userename":"",
+        "password":"",
+        "seal":"",
+        "passwordsetdate":"",
+        "passwordexpiredate":"",
+        "oldusercode":"",
+        "comcode":"1100011"
+      }
+    ],
+    "seqid": "0",
+    "tableName": "PRPDUSER",
+    "scn": "2020-08-15 10:37:14.959",
+    "rowid": "AAArcyAOPAAL9leAAy"
+  }
+]

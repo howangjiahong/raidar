@@ -1,0 +1,29 @@
+[
+  {
+    "owner": "mobileclaim",
+    "tableName": "mc_survey_user_sign_log",
+    "loaderTime": "2021-01-11 08:42:01",
+    "opTs": "2021-01-11 08:42:01",
+    "operationType": "I",
+    "PRIORITY": "A00",
+    "seqid": "0",
+    "scn": "1610325721868",
+    "rowid": "",
+    "tranid": "",
+    "columnNum": "1",
+    "afterColumnList": [
+      {
+        "survey_user_sign_log_id": "1069321",
+        "survey_user_name": "车建磊",
+        "survey_user_code": "8000850903",
+        "lng": "115.468413",
+        "lat": "38.869734",
+        "location": "河北省保定市竞秀区朝阳南大街靠近中国农业银行(保定朝阳支行)",
+        "data_json": "[{\"cityCode\":\"1306\",\"cityName\":\"保定市\",\"districtCode\":\"13060312\",\"districtName\":\"保定市区、新市区、清苑、满城、涞源\",\"provinceCode\":\"河北省\",\"provinceName\":\"河北省\"},{\"cityCode\":\"1306\",\"cityName\":\"保定市\",\"districtCode\":\"13060311\",\"districtName\":\"徐水、容城、安新、雄县\",\"provinceCode\":\"河北省\",\"provinceName\":\"河北省\"}]",
+        "sign_status": "1",
+        "license_no": "冀F87JN7",
+        "create_time": "2021-01-11 08:42:01"
+      }
+    ]
+  }
+]

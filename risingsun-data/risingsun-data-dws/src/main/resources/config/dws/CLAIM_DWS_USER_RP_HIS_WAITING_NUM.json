@@ -1,0 +1,52 @@
+[
+  {
+    "targetTableName": "CLAIM_DWS_USER_RP_HIS_WAITING_NUM",
+    "order": "1",
+    "combinationMap": [
+      {
+        "alias":"md5SuveyUserCode",
+        "specialHandle":{
+          "handleName":"Md5Handler",
+          "parameters":[
+            "${CLAIM_DWD_RP_WAITING_DETAIL.survey_user_code}"
+          ]
+        }
+      }
+    ],
+    "rowKey":[
+      "${md5SuveyUserCode}",
+      "${CLAIM_DWD_RP_WAITING_DETAIL.survey_user_code}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_RP_WAITING_DETAIL",
+      "alias": "CLAIM_DWD_RP_WAITING_DETAIL"
+    },
+    "columnList": [
+     {
+        "srcColumnName": "1",
+        "dstColumnName": "check_num",
+        "accumulativeTag": "true"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_WAITING_DETAIL.survey_user_code}",
+        "dstColumnName": "survey_user_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_WAITING_DETAIL.survey_user_name}",
+        "dstColumnName": "survey_user_name",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_WAITING_DETAIL.mobile}",
+        "dstColumnName": "mobile",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_WAITING_DETAIL.comcode}",
+        "dstColumnName": "comcode",
+        "accumulativeTag": "false"
+      }
+    ]
+  }
+]

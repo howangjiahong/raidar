@@ -1,0 +1,66 @@
+[
+  {
+    "targetTableName": "CLAIM_DWS_ONLINE_CHECK_CARNUM",
+    "order": "1",
+    "combinationMap": [
+      {
+        "alias":"md5Comcode",
+        "specialHandle":{
+          "handleName":"Md5Handler",
+          "parameters":[
+            "${CLAIM_DWD_MAX_SURVEY_CAR_SIGN.comcode}"
+          ]
+        }
+      }
+    ],
+    "rowKey":[
+      "${md5Comcode}",
+      "${CLAIM_DWD_MAX_SURVEY_CAR_SIGN.comcode}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_MAX_SURVEY_CAR_SIGN",
+      "alias": "CLAIM_DWD_MAX_SURVEY_CAR_SIGN"
+    },
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_MAX_SURVEY_CAR_SIGN.sign_status}",
+            "rightCondition": "1"
+          }
+        },
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "<>",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_MAX_SURVEY_CAR_SIGN.licenseno}",
+            "rightCondition": ""
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "1",
+        "dstColumnName": "online_num",
+        "accumulativeTag": "true"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_MAX_SURVEY_CAR_SIGN.comcode}",
+        "dstColumnName": "comcode",
+        "accumulativeTag": "false"
+      }
+    ]
+  }
+]

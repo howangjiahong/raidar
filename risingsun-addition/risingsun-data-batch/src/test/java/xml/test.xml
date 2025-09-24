@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sec>
+<sql order="1" system="" type="noloop" stage="select data" params="tableName:aaaa,topic:ZHLP_T001" >
+select 
+key as rowkey,
+statistic_time,
+'' as devicenumber,
+'' as simno,
+color,
+gps_time,
+longitude,
+latitude,
+speed,
+angle,
+height,
+gsmsig,
+satellitecount,
+acc,
+plateno,
+address,
+mileage,
+brake,
+recordvelocity,
+gpsvalid,
+brakingforce,
+comcode
+from ccic_zhlp.ex_dwd_claim_check_vehicle_info 
+</sql>
+<sql order="2" system="" type="noloop" stage="select data" params="tableName:aaaa,topic:ZHLP_T001" >
+select comcode,count(0) as car_num from ccic_zhlp.ex_dwd_claim_check_vehicle_info where 
+unix_timestamp()-cast(last_time_original as int) &lt;= cast('3900' as int)
+and nvl(last_time_original,'') != ''  group by comcode
+</sql>
+</sec> 
+

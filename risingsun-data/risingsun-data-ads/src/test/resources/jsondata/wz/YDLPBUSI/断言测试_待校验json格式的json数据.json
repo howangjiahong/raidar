@@ -1,0 +1,27 @@
+[{
+  "owner": "mobileclaim",
+  "tableName": "mc_survey_user_sign_log",
+  "loaderTime": "2020-12-15 07:55:25",
+  "opTs": "2020-12-15 07:55:25",
+  "operationType": "I",
+  "PRIORITY": "A00",
+  "seqid": "0",
+  "scn": "1607990125285",
+  "rowid": "",
+  "tranid": "",
+  "columnNum": "1",
+  "afterColumnList": [
+    {
+      "survey_user_sign_log_id": "949806",
+      "survey_user_name": "杨彬峰",
+      "survey_user_code": "8000622595",
+      "lng": "104.138797",
+      "lat": "30.644748",
+      "location": "四川省成都市成华区中环路建材路段靠近隆鑫·九熙广场",
+      "data_json": "[{\"cityCode\":\"5101\",\"cityName\":\"成都市\",\"districtCode\":\"51010101\",\"districtName\":\"高新区1\",\"provinceCode\":\"四川省\",\"provinceName\":\"四川省\"}]",
+      "sign_status": "1",
+      "license_no": "川AE51C0",
+      "create_time": "2020-12-15 07:55:25"
+    }
+  ]
+}]

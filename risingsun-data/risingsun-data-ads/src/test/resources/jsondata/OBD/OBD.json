@@ -1,0 +1,4 @@
+[
+  {"owner":"OBD","loaderTime":"2020-10-15 17:29:52.540","tranid":"0","opTs":"2020-10-15 17:29:52.540","columnNum":4,"operationType":"I","PRIORITY":"A00","afterColumnList":[{"plateno":"陕KNB512","car_brand":"大众","comcode":"61010700","status":"在用"}],"seqid":"0","tableName":"ORG_INFO","scn":"1602754192541","rowid":"0"},
+  {"owner":"OBD","tableName":"gps","loaderTime":"2020-10-28 17:57:04.336","opTs":"2020-10-28 17:57:04.336","operationType":"I","PRIORITY":"A00","seqid":"0","scn":"1603879024337","rowid":"","tranid":"","columnNum":"1","afterColumnList":[{"deviceNumber":"864049023889522","simNo":"","color":"","time":1803879001,"longitude":"107.5917","latitude":"37.57248","speed":"13.0","angle":"171","height":"1414.0","gsmSig":"0","satelliteCount":"0","acc":"","plateNo":"陕KNB512","address":"陕西省榆林市定边县南大街(距定边县第五中学42米)","mileage":"","brake":"","recordVelocity":"16.0","gpsValid":true,"brakingForce":""}]}
+]

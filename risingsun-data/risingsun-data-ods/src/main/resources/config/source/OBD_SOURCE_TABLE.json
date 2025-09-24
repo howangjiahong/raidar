@@ -1,0 +1,54 @@
+[
+  {
+    "tableName": "GPS",
+    "rowkeyCols": [
+      "plateno",
+      "time"
+    ],
+    "md5Cols": [
+      "plateno",
+      "time"
+    ],
+    "indexTables": [
+      {
+        "alias": "INDEX_1",
+        "isUnique": false,
+        "keyCols": [
+          "plateno"
+        ],
+        "md5Cols": [
+          "plateno"
+        ]
+      }
+    ]
+  },
+  {
+    "tableName": "MAX_GPS",
+    "rowkeyCols": [
+      "plateno"
+    ],
+    "md5Cols": [
+      "plateno"
+    ]
+  },
+  {
+    "tableName": "ORG_INFO",
+    "rowkeyCols": [
+      "plateno"
+    ],
+    "md5Cols": [
+      "plateno"
+    ]
+  },
+  {
+    "tableName": "DERVICEMONTHREPORT",
+    "rowkeyCols": [
+      "carno",
+      "reportperiod"
+    ],
+    "md5Cols": [
+      "carno",
+      "reportperiod"
+    ]
+  }
+]

@@ -1,0 +1,87 @@
+[
+  {
+    "targetTableName": "CLAIM_DWS_RP_INJURED_ACNUM",
+    "order": "1",
+    "combinationMap": [
+      {
+        "alias":"report_time",
+        "specialHandle":{
+          "handleName":"ReportDateHandler",
+          "parameters":[
+            "${CLAIM_DWD_RP_LOST_ITEMS.report_time}"
+          ]
+        }
+      },
+      {
+        "alias":"md5registno",
+        "specialHandle":{
+          "handleName":"Md5Handler",
+          "parameters":[
+            "${CLAIM_DWD_RP_LOST_ITEMS.registno}"
+          ]
+        }
+      }
+    ],
+    "rowKey":[
+      "${md5registno}",
+      "${CLAIM_DWD_RP_LOST_ITEMS.registno}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_RP_LOST_ITEMS",
+      "alias": "CLAIM_DWD_RP_LOST_ITEMS"
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_LOST_ITEMS.prplperson_num}",
+        "dstColumnName": "lost_num",
+        "accumulativeTag": "true"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_LOST_ITEMS.registno}",
+        "dstColumnName": "registno",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${report_time}",
+        "dstColumnName": "report_time",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_LOST_ITEMS.comcode}",
+        "dstColumnName": "comcode",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_LOST_ITEMS.damageareaprovince}",
+        "dstColumnName": "damageareaprovince",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_LOST_ITEMS.damageareacity}",
+        "dstColumnName": "damageareacity",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_LOST_ITEMS.damageareadistrict}",
+        "dstColumnName": "damageareadistrict",
+        "accumulativeTag": "false"
+      },
+
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_LOST_ITEMS.damageareaprovince}",
+        "dstColumnName": "province_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_LOST_ITEMS.damageareacity}",
+        "dstColumnName": "city_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_LOST_ITEMS.damageareadistrict}",
+        "dstColumnName": "county_code",
+        "accumulativeTag": "false"
+      }
+    ]
+  }
+]

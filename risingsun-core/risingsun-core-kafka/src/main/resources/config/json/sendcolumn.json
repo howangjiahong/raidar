@@ -1,0 +1,16 @@
+{
+  "OBD_OBD_GPS": [
+    "comcode",
+    "plateno",
+    "longitude",
+    "latitude",
+    "gps_time"
+  ],
+  "OBD_OBD_ORG_INFO": [
+    "comcode",
+    "plateno",
+    "longitude",
+    "latitude",
+    "gps_time"
+  ]
+}

@@ -1,0 +1,716 @@
+[
+  {
+    "targetTableName": "CLAIM_DWS_CC_DAY_NUM",
+    "order": "1",
+    "combinationMap": [
+      {
+        "alias": "md5_comcode",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${CLAIM_DWD_CC_GD_DETAIL_INFO.comcode}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5_comcode}",
+      "${CLAIM_DWD_CC_GD_DETAIL_INFO.comcode}",
+      "${CLAIM_DWD_CC_GD_DETAIL_INFO.gd_insert_day}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_CC_GD_DETAIL_INFO",
+      "alias": "CLAIM_DWD_CC_GD_DETAIL_INFO"
+    },
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_CC_GD_DETAIL_INFO.call_request}",
+            "rightCondition": "CB"
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${CLAIM_DWD_CC_GD_DETAIL_INFO.comcode}",
+        "dstColumnName": "comcode",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "1",
+        "dstColumnName": "cb_gd_num",
+        "accumulativeTag": "true"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_CC_GD_DETAIL_INFO.gd_insert_day}",
+        "dstColumnName": "gd_insert_day",
+        "accumulativeTag": "false"
+      }
+    ]
+
+  },
+  {
+    "targetTableName": "CLAIM_DWS_CC_DAY_NUM",
+    "order": "2",
+    "combinationMap": [
+      {
+        "alias": "md5_comcode",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${CLAIM_DWD_CC_GD_DETAIL_INFO.comcode}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5_comcode}",
+      "${CLAIM_DWD_CC_GD_DETAIL_INFO.comcode}",
+      "${CLAIM_DWD_CC_GD_DETAIL_INFO.gd_insert_day}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_CC_GD_DETAIL_INFO",
+      "alias": "CLAIM_DWD_CC_GD_DETAIL_INFO"
+    },
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_CC_GD_DETAIL_INFO.call_request}",
+            "rightCondition": "BY"
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${CLAIM_DWD_CC_GD_DETAIL_INFO.comcode}",
+        "dstColumnName": "comcode",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "1",
+        "dstColumnName": "by_gd_num",
+        "accumulativeTag": "true"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_CC_GD_DETAIL_INFO.gd_insert_day}",
+        "dstColumnName": "gd_insert_day",
+        "accumulativeTag": "false"
+      }
+    ]
+
+  },
+  {
+    "targetTableName": "CLAIM_DWS_CC_DAY_NUM",
+    "order": "3",
+    "combinationMap": [
+      {
+        "alias": "md5_comcode",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${CLAIM_DWD_CC_GD_DETAIL_INFO.comcode}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5_comcode}",
+      "${CLAIM_DWD_CC_GD_DETAIL_INFO.comcode}",
+      "${CLAIM_DWD_CC_GD_DETAIL_INFO.gd_insert_day}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_CC_GD_DETAIL_INFO",
+      "alias": "CLAIM_DWD_CC_GD_DETAIL_INFO"
+    },
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_CC_GD_DETAIL_INFO.call_request}",
+            "rightCondition": "TS"
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${CLAIM_DWD_CC_GD_DETAIL_INFO.comcode}",
+        "dstColumnName": "comcode",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "1",
+        "dstColumnName": "ts_gd_num",
+        "accumulativeTag": "true"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_CC_GD_DETAIL_INFO.gd_insert_day}",
+        "dstColumnName": "gd_insert_day",
+        "accumulativeTag": "false"
+      }
+    ]
+  },
+
+  {
+    "targetTableName": "CLAIM_DWS_CC_DAY_NUM",
+    "order": "4",
+    "combinationMap": [
+      {
+        "alias": "md5_comcode",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${CLAIM_DWD_CC_GD_REGISTNO_DAY_INFO.comcode}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5_comcode}",
+      "${CLAIM_DWD_CC_GD_REGISTNO_DAY_INFO.comcode}",
+      "${CLAIM_DWD_CC_GD_REGISTNO_DAY_INFO.gd_insert_day}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_CC_GD_REGISTNO_DAY_INFO",
+      "alias": "CLAIM_DWD_CC_GD_REGISTNO_DAY_INFO"
+    },
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_CC_GD_REGISTNO_DAY_INFO.call_request}",
+            "rightCondition": "CB"
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${CLAIM_DWD_CC_GD_REGISTNO_DAY_INFO.comcode}",
+        "dstColumnName": "comcode",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "1",
+        "dstColumnName": "cb_regist_num",
+        "accumulativeTag": "true"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_CC_GD_REGISTNO_DAY_INFO.gd_insert_day}",
+        "dstColumnName": "gd_insert_day",
+        "accumulativeTag": "false"
+      }
+    ]
+  },
+  {
+    "targetTableName": "CLAIM_DWS_CC_DAY_NUM",
+    "order": "5",
+    "combinationMap": [
+      {
+        "alias": "md5_comcode",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${CLAIM_DWD_CC_GD_REGISTNO_DAY_INFO.comcode}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5_comcode}",
+      "${CLAIM_DWD_CC_GD_REGISTNO_DAY_INFO.comcode}",
+      "${CLAIM_DWD_CC_GD_REGISTNO_DAY_INFO.gd_insert_day}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_CC_GD_REGISTNO_DAY_INFO",
+      "alias": "CLAIM_DWD_CC_GD_REGISTNO_DAY_INFO"
+    },
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_CC_GD_REGISTNO_DAY_INFO.call_request}",
+            "rightCondition": "TS"
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${CLAIM_DWD_CC_GD_REGISTNO_DAY_INFO.comcode}",
+        "dstColumnName": "comcode",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "1",
+        "dstColumnName": "ts_regist_num",
+        "accumulativeTag": "true"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_CC_GD_REGISTNO_DAY_INFO.gd_insert_day}",
+        "dstColumnName": "gd_insert_day",
+        "accumulativeTag": "false"
+      }
+    ]
+  },
+  {
+    "targetTableName": "CLAIM_DWS_CC_DAY_NUM",
+    "order": "6",
+    "combinationMap": [
+      {
+        "alias": "md5_comcode",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${CLAIM_DWD_CC_GD_REGISTNO_DAY_INFO.comcode}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5_comcode}",
+      "${CLAIM_DWD_CC_GD_REGISTNO_DAY_INFO.comcode}",
+      "${CLAIM_DWD_CC_GD_REGISTNO_DAY_INFO.gd_insert_day}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_CC_GD_REGISTNO_DAY_INFO",
+      "alias": "CLAIM_DWD_CC_GD_REGISTNO_DAY_INFO"
+    },
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_CC_GD_REGISTNO_DAY_INFO.call_request}",
+            "rightCondition": "BY"
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${CLAIM_DWD_CC_GD_REGISTNO_DAY_INFO.comcode}",
+        "dstColumnName": "comcode",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "1",
+        "dstColumnName": "by_regist_num",
+        "accumulativeTag": "true"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_CC_GD_REGISTNO_DAY_INFO.gd_insert_day}",
+        "dstColumnName": "gd_insert_day",
+        "accumulativeTag": "false"
+      }
+    ]
+  },
+
+  {
+    "targetTableName": "CLAIM_DWS_CC_DAY_NUM",
+    "order": "7",
+    "combinationMap": [
+      {
+        "alias": "md5ComCode",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${CLAIM_DWD_CC_GD_POLICYNO_DAY_INFO.comcode}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5ComCode}",
+      "${CLAIM_DWD_CC_GD_POLICYNO_DAY_INFO.comcode}",
+      "${CLAIM_DWD_CC_GD_POLICYNO_DAY_INFO.gd_insert_day}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_CC_GD_POLICYNO_DAY_INFO",
+      "alias": "CLAIM_DWD_CC_GD_POLICYNO_DAY_INFO"
+    },
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_CC_GD_POLICYNO_DAY_INFO.is_CB}",
+            "rightCondition": "1"
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "1",
+        "dstColumnName": "cb_policy_num",
+        "accumulativeTag": "true"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_CC_GD_POLICYNO_DAY_INFO.comcode}",
+        "dstColumnName": "comcode",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_CC_GD_POLICYNO_DAY_INFO.gd_insert_day}",
+        "dstColumnName": "gd_insert_day",
+        "accumulativeTag": "false"
+      }
+    ]
+  },
+  {
+    "targetTableName": "CLAIM_DWS_CC_DAY_NUM",
+    "order": "8",
+    "combinationMap": [
+      {
+        "alias": "md5ComCode",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${CLAIM_DWD_CC_GD_POLICYNO_DAY_INFO.comcode}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5ComCode}",
+      "${CLAIM_DWD_CC_GD_POLICYNO_DAY_INFO.comcode}",
+      "${CLAIM_DWD_CC_GD_POLICYNO_DAY_INFO.gd_insert_day}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_CC_GD_POLICYNO_DAY_INFO",
+      "alias": "CLAIM_DWD_CC_GD_POLICYNO_DAY_INFO"
+    },
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_CC_GD_POLICYNO_DAY_INFO.is_BY}",
+            "rightCondition": "1"
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "1",
+        "dstColumnName": "by_policy_num",
+        "accumulativeTag": "true"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_CC_GD_POLICYNO_DAY_INFO.comcode}",
+        "dstColumnName": "comcode",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_CC_GD_POLICYNO_DAY_INFO.gd_insert_day}",
+        "dstColumnName": "gd_insert_day",
+        "accumulativeTag": "false"
+      }
+    ]
+  },
+  {
+    "targetTableName": "CLAIM_DWS_CC_DAY_NUM",
+    "order": "9",
+    "combinationMap": [
+      {
+        "alias": "md5ComCode",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${CLAIM_DWD_CC_GD_POLICYNO_DAY_INFO.comcode}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5ComCode}",
+      "${CLAIM_DWD_CC_GD_POLICYNO_DAY_INFO.comcode}",
+      "${CLAIM_DWD_CC_GD_POLICYNO_DAY_INFO.gd_insert_day}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_CC_GD_POLICYNO_DAY_INFO",
+      "alias": "CLAIM_DWD_CC_GD_POLICYNO_DAY_INFO"
+    },
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_CC_GD_POLICYNO_DAY_INFO.is_TS}",
+            "rightCondition": "1"
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "1",
+        "dstColumnName": "ts_policy_num",
+        "accumulativeTag": "true"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_CC_GD_POLICYNO_DAY_INFO.comcode}",
+        "dstColumnName": "comcode",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_CC_GD_POLICYNO_DAY_INFO.gd_insert_day}",
+        "dstColumnName": "gd_insert_day",
+        "accumulativeTag": "false"
+      }
+    ]
+  },
+
+  {
+    "targetTableName": "CLAIM_DWS_CC_DAY_NUM",
+    "order": "10",
+    "combinationMap": [
+      {
+        "alias": "md5_comcode",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${CLAIM_DWD_CC_GD_DETAIL_INFO.comcode}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5_comcode}",
+      "${CLAIM_DWD_CC_GD_DETAIL_INFO.comcode}",
+      "${CLAIM_DWD_CC_GD_DETAIL_INFO.gd_insert_day}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_CC_GD_DETAIL_INFO",
+      "alias": "CLAIM_DWD_CC_GD_DETAIL_INFO"
+    },
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_CC_GD_DETAIL_INFO.call_request}",
+            "rightCondition": "CB"
+          }
+        },
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_CC_GD_DETAIL_INFO.is_more_3}",
+            "rightCondition": "1"
+          }
+        }
+
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${CLAIM_DWD_CC_GD_DETAIL_INFO.comcode}",
+        "dstColumnName": "comcode",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "1",
+        "dstColumnName": "more_3_cb_gd_num",
+        "accumulativeTag": "true"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_CC_GD_DETAIL_INFO.gd_insert_day}",
+        "dstColumnName": "gd_insert_day",
+        "accumulativeTag": "false"
+      }
+    ]
+  },
+  {
+    "targetTableName": "CLAIM_DWS_CC_DAY_NUM",
+    "order": "11",
+    "combinationMap": [
+      {
+        "alias": "md5_comcode",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${CLAIM_DWD_CC_GD_REGISTNO_INFO.comcode}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5_comcode}",
+      "${CLAIM_DWD_CC_GD_REGISTNO_INFO.comcode}",
+      "${CLAIM_DWD_CC_GD_REGISTNO_INFO.max_cb_time}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_CC_GD_REGISTNO_INFO",
+      "alias": "CLAIM_DWD_CC_GD_REGISTNO_INFO"
+    },
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_CC_GD_REGISTNO_INFO.is_more_3_cb}",
+            "rightCondition": "1"
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${CLAIM_DWD_CC_GD_REGISTNO_INFO.comcode}",
+        "dstColumnName": "comcode",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "1",
+        "dstColumnName": "cb_3_regist_num",
+        "accumulativeTag": "true"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_CC_GD_REGISTNO_INFO.max_cb_time}",
+        "dstColumnName": "gd_insert_day",
+        "accumulativeTag": "false"
+      }
+    ]
+  },
+  {
+    "targetTableName": "CLAIM_DWS_CC_DAY_NUM",
+    "order": "12",
+    "combinationMap": [
+      {
+        "alias": "md5_comcode",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${CLAIM_DWD_CC_GD_POLICYNO_INFO.comcode}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5_comcode}",
+      "${CLAIM_DWD_CC_GD_POLICYNO_INFO.comcode}",
+      "${CLAIM_DWD_CC_GD_POLICYNO_INFO.max_cb_time}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_CC_GD_POLICYNO_INFO",
+      "alias": "CLAIM_DWD_CC_GD_POLICYNO_INFO"
+    },
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_CC_GD_POLICYNO_INFO.is_more_3_cb}",
+            "rightCondition": "1"
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${CLAIM_DWD_CC_GD_POLICYNO_INFO.comcode}",
+        "dstColumnName": "comcode",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "1",
+        "dstColumnName": "cb_3_policy_num",
+        "accumulativeTag": "true"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_CC_GD_POLICYNO_INFO.max_cb_time}",
+        "dstColumnName": "gd_insert_day",
+        "accumulativeTag": "false"
+      }
+    ]
+  }
+]

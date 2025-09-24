@@ -1,0 +1,386 @@
+[
+  {
+    "sourceSystem": "CLMBUSI",
+    "targetTableName": "CLAIM_DWD_APPROVED_UNADJUSTED",
+    "order": "1",
+    "targetScn": [
+      "PRPLCLAIM",
+      "PRPLCLAIM_2",
+      "PRPLREGIST",
+      "PRPLCLAIMLOSS_SIGN_BI",
+      "PRPLCLAIMLOSS_SIGN_CI",
+      "MAX_TEDF_TASK_ENDTIME"
+    ],
+    "combinationMap": [
+      {
+        "alias":"md5registno",
+        "specialHandle":{
+          "handleName":"Md5Handler",
+          "parameters":[
+            "${PRPLREGIST.registno}"
+          ]
+        }
+      },
+      {
+        "alias":"sumclaim",
+        "specialHandle":{
+          "handleName":"AdditionSumclaimHandler",
+          "parameters":[
+            "${PRPLCLAIM.damageflag}",
+            "${PRPLCLAIM.endcasedate}",
+            "${PRPLCLAIM.recancelflag}",
+            "${PRPLCLAIM.sumclaim}",
+            "${PRPLCLAIM_2.damageflag}",
+            "${PRPLCLAIM_2.endcasedate}",
+            "${PRPLCLAIM_2.recancelflag}",
+            "${PRPLCLAIM_2.sumclaim}"
+          ]
+        }
+      },
+      {
+        "alias":"lossfeetype",
+        "specialHandle":{
+          "handleName":"UnadjustedLossfeetypeHandler",
+          "parameters":[
+            "${PRPLCLAIMLOSS_SIGN_BI.claim_type}",
+            "${PRPLCLAIMLOSS_SIGN_CI.claim_type}",
+            "${sumclaim}"
+          ]
+        }
+      },
+      {
+        "alias":"endtime",
+        "specialHandle":{
+          "handleName":"CompareHandler",
+          "parameters":[
+            "${MAX_TEDF_TASK_ENDTIME.endtime}",
+            "${PRPLREGIST.allverifytime}"
+          ]
+        }
+      }
+    ],
+    "rowKey":[
+      "${md5registno}",
+      "${PRPLREGIST.registno}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLMBUSI.PRPLREGIST",
+      "alias": "PRPLREGIST"
+    },
+    "relations": [
+      {
+        "sourceTableName": "CLMBUSI.MAX_TEDF_TASK_ENDTIME",
+        "relationType": "left",
+        "alias": "MAX_TEDF_TASK_ENDTIME",
+        "on": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${PRPLREGIST.registno}",
+                "rightCondition": "${MAX_TEDF_TASK_ENDTIME.registno}"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "sourceTableName": "CLMBUSI.PRPLCLAIM",
+        "relationType": "left",
+        "alias": "PRPLCLAIM",
+        "on": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${PRPLREGIST.registno}",
+                "rightCondition": "${PRPLCLAIM.registno}"
+              }
+            }
+          ]
+        },
+        "filter": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${PRPLCLAIM.damageflag}",
+                "rightCondition": "BI"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "sourceTableName": "CLMBUSI.PRPLCLAIM",
+        "relationType": "left",
+        "alias": "PRPLCLAIM_2",
+        "on": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${PRPLREGIST.registno}",
+                "rightCondition": "${PRPLCLAIM_2.registno}"
+              }
+            }
+          ]
+        },
+        "filter": {
+        "operatorSymbol": "and",
+        "conditionList": [
+          {
+            "conditionType": "simple",
+            "conditionContext": {
+              "expression": {
+                "expressionType": "=",
+                "dataType": "String",
+                "formatter": ""
+              },
+              "leftCondition": "${PRPLCLAIM_2.damageflag}",
+              "rightCondition": "CI"
+            }
+          }
+        ]
+      }
+      },
+      {
+        "sourceTableName": "CLMBUSI.PRPLCLAIMLOSS_SIGN",
+        "relationType": "left",
+        "alias": "PRPLCLAIMLOSS_SIGN_BI",
+        "on": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${PRPLCLAIM.claimno}",
+                "rightCondition": "${PRPLCLAIMLOSS_SIGN_BI.claimno}"
+              }
+            },
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${PRPLCLAIM.registno}",
+                "rightCondition": "${PRPLCLAIMLOSS_SIGN_BI.registno}"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "sourceTableName": "CLMBUSI.PRPLCLAIMLOSS_SIGN",
+        "relationType": "left",
+        "alias": "PRPLCLAIMLOSS_SIGN_CI",
+        "on": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${PRPLCLAIM_2.claimno}",
+                "rightCondition": "${PRPLCLAIMLOSS_SIGN_CI.claimno}"
+              }
+            },
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${PRPLCLAIM_2.registno}",
+                "rightCondition": "${PRPLCLAIMLOSS_SIGN_CI.registno}"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "where":{
+      "operatorSymbol":"and",
+      "conditionList":[
+        {
+          "conditionType":"simple",
+          "conditionContext":{
+            "expression":{
+              "expressionType":"<>",
+              "dataType":"String",
+              "formatter":""
+            },
+            "leftCondition":"${PRPLREGIST.allverifytime}",
+            "rightCondition":""
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${lossfeetype}",
+        "dstColumnName": "lossfeetype",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${PRPLCLAIM.sumclaim}",
+        "dstColumnName": "bus_claim",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${PRPLCLAIM_2.sumclaim}",
+        "dstColumnName": "bom_claim",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName":"${PRPLCLAIM.recancelflag}",
+        "dstColumnName":"bus_recancelflag",
+        "validate":"",
+        "priority":""
+      },
+      {
+        "srcColumnName":"${PRPLCLAIM_2.recancelflag}",
+        "dstColumnName":"bom_recancelflag",
+        "validate":"",
+        "priority":""
+      },
+      {
+        "srcColumnName": "${sumclaim}",
+        "dstColumnName": "sumlossapproval",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${PRPLREGIST.registno}",
+        "dstColumnName": "registno",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${PRPLREGIST.allverifytime}",
+        "dstColumnName": "endtime",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${PRPLREGIST.allverifytime}",
+        "dstColumnName": "allverifytime",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${PRPLREGIST.policytype}",
+        "dstColumnName": "policytype",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${PRPLREGIST.licenseno}",
+        "dstColumnName": "licenseno",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${PRPLREGIST.casetp}",
+        "dstColumnName": "casetp",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${PRPLREGIST.comcode}",
+        "dstColumnName": "comcode",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName":"${PRPLCLAIM.endcasedate}",
+        "dstColumnName":"bus_endcasedate",
+        "validate":"",
+        "priority":""
+      },
+      {
+        "srcColumnName":"${PRPLCLAIM_2.endcasedate}",
+        "dstColumnName":"bom_endcasedate",
+        "validate":"",
+        "priority":""
+      },
+      {
+        "srcColumnName":"${PRPLCLAIM.claimno}",
+        "dstColumnName":"bus_claimno",
+        "validate":"",
+        "priority":""
+      },
+      {
+        "srcColumnName":"${PRPLCLAIM_2.claimno}",
+        "dstColumnName":"bom_claimno",
+        "validate":"",
+        "priority":""
+      },
+      {
+        "srcColumnName": "",
+        "dstColumnName": "task_user_code",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "",
+        "dstColumnName": "task_user_name",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MAX_TEDF_TASK_ENDTIME.endtime}",
+        "dstColumnName": "task_endtime",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${endtime}",
+        "dstColumnName": "starttime",
+        "validate": "",
+        "priority": ""
+      }
+    ]
+  }
+]

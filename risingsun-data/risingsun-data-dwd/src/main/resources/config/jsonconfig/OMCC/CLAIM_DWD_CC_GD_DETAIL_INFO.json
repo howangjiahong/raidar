@@ -1,0 +1,243 @@
+[
+  {
+    "sourceSystem": "OMCC",
+    "targetTableName": "CLAIM_DWD_CC_GD_DETAIL_INFO",
+    "order": "1",
+    "targetScn": [
+      "T_CCIC_GD_DOC",
+      "T_CCIC_GD_COMPLAIN"
+    ],
+    "combinationMap": [
+      {
+        "alias": "md5gdno",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${T_CCIC_GD_DOC.gd_no}"
+          ]
+        }
+      },
+      {
+        "alias": "gd_insert_day",
+        "specialHandle": {
+          "handleName": "SubstringHandler",
+          "parameters": [
+            "${T_CCIC_GD_DOC.gd_insert_time}",
+            "0",
+            "10"
+          ]
+        }
+      },
+      {
+        "alias": "is_more_3",
+        "specialHandle": {
+          "handleName": "CcCompareRemindtimeHandler",
+          "parameters": [
+            "${T_CCIC_GD_DOC.remindtimes}"
+          ]
+        }
+      },
+      {
+        "alias": "detail_type",
+        "specialHandle": {
+          "handleName": "ConcatWsStringHandler",
+          "parameters": [
+            "_",
+            "${T_CCIC_GD_DOC.business_typename}",
+            "${T_CCIC_GD_DOC.business_projectname}",
+            "${T_CCIC_GD_DOC.business_minorname}"
+          ]
+        }
+      },
+      {
+        "alias": "proces_jigouname",
+        "specialHandle": {
+          "handleName": "DecodeHandler",
+          "parameters": [
+            "NONE_FIELD",
+            "${T_CCIC_GD_DOC.proces_jigouname}",
+            "",
+            "${T_CCIC_GD_DOC.proces_jigouname}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5gdno}",
+      "${T_CCIC_GD_DOC.gd_no}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "OMCC.T_CCIC_GD_DOC",
+      "alias": "T_CCIC_GD_DOC"
+    },
+    "relations": [
+      {
+        "sourceTableName": "OMCC.T_CCIC_GD_COMPLAIN",
+        "relationType": "left",
+        "alias": "T_CCIC_GD_COMPLAIN",
+        "on": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${T_CCIC_GD_DOC.gd_no}",
+                "rightCondition": "${T_CCIC_GD_COMPLAIN.gd_no}"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "in",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${T_CCIC_GD_DOC.call_request}",
+            "rightCondition": "CB,TS,BY"
+          }
+        },
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${T_CCIC_GD_DOC.business_type}",
+            "rightCondition": "N03"
+          }
+        },
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "<>",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${T_CCIC_GD_DOC.subcomcode2}",
+            "rightCondition": ""
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${T_CCIC_GD_DOC.regist_no}",
+        "dstColumnName": "regist_no",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${T_CCIC_GD_DOC.policy_no}",
+        "dstColumnName": "policy_no",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${T_CCIC_GD_DOC.gd_no}",
+        "dstColumnName": "gd_no",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${T_CCIC_GD_DOC.risk_code}",
+        "dstColumnName": "risk_code",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${T_CCIC_GD_DOC.remindtimes}",
+        "dstColumnName": "remindtimes",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${is_more_3}",
+        "dstColumnName": "is_more_3",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${detail_type}",
+        "dstColumnName": "detail_type",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${T_CCIC_GD_DOC.cur_nodename}",
+        "dstColumnName": "cur_nodename",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${T_CCIC_GD_DOC.cur_nodecode}",
+        "dstColumnName": "cur_nodecode",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${T_CCIC_GD_DOC.proces_jigou}",
+        "dstColumnName": "proces_jigou",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${T_CCIC_GD_DOC.gd_insert_time}",
+        "dstColumnName": "gd_insert_time",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${gd_insert_day}",
+        "dstColumnName": "gd_insert_day",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${T_CCIC_GD_DOC.call_request}",
+        "dstColumnName": "call_request",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${T_CCIC_GD_DOC.subcomcode2}",
+        "dstColumnName": "comcode",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${T_CCIC_GD_COMPLAIN.fact_reason}",
+        "dstColumnName": "fact_reason",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${T_CCIC_GD_COMPLAIN.business_type}",
+        "dstColumnName": "business_type",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${proces_jigouname}",
+        "dstColumnName": "proces_jigouname",
+        "validate": "",
+        "priority": ""
+      }
+    ]
+  }
+]

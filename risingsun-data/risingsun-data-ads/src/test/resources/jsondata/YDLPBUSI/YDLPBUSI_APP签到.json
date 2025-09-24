@@ -1,0 +1,56 @@
+[
+  {
+    "owner": "mobileclaim",
+    "tableName": "mc_survey_user_sign_log",
+    "loaderTime": "2020-10-16 16:58:48",
+    "opTs": "2020-10-16 16:58:48",
+    "operationType": "I",
+    "PRIORITY": "A00",
+    "seqid": "0",
+    "scn": "1602838728453",
+    "rowid": "",
+    "tranid": "",
+    "columnNum": "1",
+    "afterColumnList": [
+      {
+        "survey_user_sign_log_id": "681768",
+        "survey_user_name": "时俊杰",
+        "survey_user_code": "8000585302",
+        "lng": "117.394014",
+        "lat": "38.960508",
+        "location": "天津市津南区津歧公路19号靠近天津绿屋涂料有限公司(西南门)",
+        "data_json": "[{\"cityCode\":\"1200\",\"cityName\":\"天津市\",\"districtCode\":\"12000009\",\"districtName\":\"29津南双辛片区\",\"provinceCode\":\"天津市\",\"provinceName\":\"天津市\"},{\"cityCode\":\"1200\",\"cityName\":\"天津市\",\"districtCode\":\"12000041\",\"districtName\":\"01河西马场道片区\",\"provinceCode\":\"天津市\",\"provinceName\":\"天津市\"},{\"cityCode\":\"1200\",\"cityName\":\"天津市\",\"districtCode\":\"12000045\",\"districtName\":\"02河西吴家窑片区\",\"provinceCode\":\"天津市\",\"provinceName\":\"天津市\"},{\"cityCode\":\"1200\",\"cityName\":\"天津市\",\"districtCode\":\"12000036\",\"districtName\":\"03河西卫津南路片区\",\"provinceCode\":\"天津市\",\"provinceName\":\"天津市\"},{\"cityCode\":\"1200\",\"cityName\":\"天津市\",\"districtCode\":\"12000046\",\"districtName\":\"04河西友谊南路片区\",\"provinceCode\":\"天津市\",\"provinceName\":\"天津市\"},{\"cityCode\":\"1200\",\"cityName\":\"天津市\",\"districtCode\":\"12000002\",\"districtName\":\"05河西解放南路片区\",\"provinceCode\":\"天津市\",\"provinceName\":\"天津市\"},{\"cityCode\":\"1200\",\"cityName\":\"天津市\",\"districtCode\":\"12000047\",\"districtName\":\"06河西洞庭路片区\",\"provinceCode\":\"天津市\",\"provinceName\":\"天津市\"},{\"cityCode\":\"1200\",\"cityName\":\"天津市\",\"districtCode\":\"12000034\",\"districtName\":\"08南开体育馆片区\",\"provinceCode\":\"天津市\",\"provinceName\":\"天津市\"},{\"cityCode\":\"1200\",\"cityName\":\"天津市\",\"districtCode\":\"12000035\",\"districtName\":\"33西青王兰庄片区\",\"provinceCode\":\"天津市\",\"provinceName\":\"天津市\"},{\"cityCode\":\"1200\",\"cityName\":\"天津市\",\"districtCode\":\"12000011\",\"districtName\":\"34西青大寺片区\",\"provinceCode\":\"天津市\",\"provinceName\":\"天津市\"}]",
+        "sign_status": "1",
+        "license_no": "津LE9399",
+        "create_time": "2020-10-16 16:58:48"
+      }
+    ]
+  },
+  {
+    "owner": "mobileclaim",
+    "tableName": "mc_survey_user_sign_log",
+    "loaderTime": "2020-10-16 22:30:01",
+    "opTs": "2020-10-16 22:30:01",
+    "operationType": "I",
+    "PRIORITY": "A00",
+    "seqid": "0",
+    "scn": "1602858601849",
+    "rowid": "",
+    "tranid": "",
+    "columnNum": "1",
+    "afterColumnList": [
+      {
+        "survey_user_sign_log_id": "682856",
+        "survey_user_name": "时俊杰",
+        "survey_user_code": "8000585302",
+        "lng": "117.376981",
+        "lat": "38.980903",
+        "location": "天津市津南区津歧公路35号靠近津南区食品安全委员会办公室",
+        "data_json": "",
+        "sign_status": "0",
+        "license_no": "",
+        "create_time": "2020-10-16 22:30:01"
+      }
+    ]
+  }
+]

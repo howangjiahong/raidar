@@ -1,0 +1,29 @@
+[
+{
+	"owner": "mobileclaim",
+	"tableName": "mc_survey_user_sign_log",
+	"loaderTime": "2020-10-16 17:26:09",
+	"opTs": "2020-10-16 17:26:09",
+	"operationType": "I",
+	"PRIORITY": "A00",
+	"seqid": "0",
+	"scn": "1602840369241",
+	"rowid": "",
+	"tranid": "",
+	"columnNum": "1",
+	"afterColumnList": [{
+			"survey_user_sign_log_id": "682115",
+			"survey_user_name": "李春阳",
+			"survey_user_code": "8000653333",
+			"lng": "118.384755",
+			"lat": "35.095632",
+			"location": "山东省临沂市河东区滨河东路1699号靠近状元辅导中心",
+			"data_json": "[{\"cityCode\":\"3713\",\"cityName\":\"临沂市\",\"districtCode\":\"37130009\",\"districtName\":\"兰山A片区\",\"provinceCode\":\"山东省\",\"provinceName\":\"山东省\"},{\"cityCode\":\"3713\",\"cityName\":\"临沂市\",\"districtCode\":\"37130016\",\"districtName\":\"兰山B区片\",\"provinceCode\":\"山东省\",\"provinceName\":\"山东省\"}]",
+			"sign_status": "1",
+			"license_no": "",
+			"create_time": "2020-10-16 17:26:09"
+		}
+	]
+}
+
+]

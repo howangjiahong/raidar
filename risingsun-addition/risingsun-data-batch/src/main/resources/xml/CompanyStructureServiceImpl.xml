@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sec>
+<sql order="1" system="" type="noloop" stage="select data" params="tableName:aaaa,topic:ZHLP_T001" >
+    select 
+    * 
+    from ch_zzt.employee_company_structure_bussiness 
+    where ed_dt &gt;=from_unixtime(unix_timestamp(),'yyyy-MM-dd HH:dd:ss') 
+    and st_dt &lt;=from_unixtime(unix_timestamp(),'yyyy-MM-dd HH:dd:ss') 
+</sql>
+</sec> 
+

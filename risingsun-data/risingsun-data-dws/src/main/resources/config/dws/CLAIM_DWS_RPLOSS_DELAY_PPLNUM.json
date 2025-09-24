@@ -1,0 +1,50 @@
+[
+  {
+    "targetTableName": "CLAIM_DWS_RPLOSS_DELAY_PPLNUM",
+    "order": "1",
+    "combinationMap": [
+      {
+        "alias":"md5",
+        "specialHandle":{
+          "handleName":"Md5Handler",
+          "parameters":[
+            "${CLAIM_DWD_RPLOSS_DELAY_PPLINFO.comcode}"
+          ]
+        }
+      }
+    ],
+    "rowKey":[
+      "${md5}",
+      "${CLAIM_DWD_RPLOSS_DELAY_PPLINFO.comcode}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_RPLOSS_DELAY_PPLINFO",
+      "alias": "CLAIM_DWD_RPLOSS_DELAY_PPLINFO"
+    },
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "<>",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_RPLOSS_DELAY_PPLINFO.comcode}",
+            "rightCondition": ""
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "1",
+        "dstColumnName": "task_num",
+        "accumulativeTag": "true"
+      },
+      {"srcColumnName":"${CLAIM_DWD_RPLOSS_DELAY_PPLINFO.comcode}","dstColumnName":"comcode","accumulativeTag": "false"}
+    ]
+  }
+]

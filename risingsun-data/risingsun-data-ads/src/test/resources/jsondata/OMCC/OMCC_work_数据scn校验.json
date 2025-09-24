@@ -1,0 +1,39 @@
+[
+  {
+    "loaderTime": "2021-03-23 02:03:57.941",
+    "owner": "OMCC",
+    "tranid": "",
+    "columnNum": "1",
+    "opTs": "2021-03-07 01:22:13.000",
+    "PRIORITY": "A00",
+    "operationType": "D",
+    "afterColumnList": {
+      "INSERT_USER": "U001",
+      "RISK_CODE": "",
+      "SKILL_NAME": "查勘,人伤,定损,",
+      "START_TIME": "08:30:00",
+      "INSERT_TIME": 1615051333000,
+      "FORMDATA_ID": 1615051333122132994,
+      "WORK_MIN": 0,
+      "LABEL_NAME": "",
+      "SKILL_ID": "11,13,12",
+      "DATA_STATUS": "U",
+      "LINE_ID": "1",
+      "END_TIME": "17:30:00",
+      "IS_NIGHT_SHIFT": 0,
+      "SELF_CLAIM": 0,
+      "DUTY_DAY": "01,02,03,04,05,08,09,10,11,12,15,16,17,18,19,22,23,24,25,26,29,30,31,",
+      "LASTMODIFY_TIME": 1615345617000,
+      "SURVEYOR_NAME": "黄涟隆",
+      "SURVEYOR_ID": 1615051333122132764,
+      "LASTMODIFY_USER": "U001",
+      "FORM_ID": "0e5496a9-2884-4f21-b1e9-6ec1aa1d7b7a",
+      "REMARK": "白班：新香洲人民西路、梅华西路、体育中心、福溪、上冲检查站、前山、明珠北、明珠路快赔点、圆明新园、造贝、格力集团转盘,金鸡路",
+      "SURVEYOR_CODE": "8000763863"
+    },
+    "seqid": "0",
+    "rowid": "",
+    "scn": "1615051333000",
+    "tableName": "T_CCIC_SURVEYOR_WORK"
+  }
+]

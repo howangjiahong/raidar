@@ -1,0 +1,29 @@
+[
+{
+	"owner": "mobileclaim",
+	"tableName": "mc_survey_user_sign_log",
+	"loaderTime": "2020-11-28 08:30:40",
+	"opTs": "2020-11-28 08:30:40",
+	"operationType": "I",
+	"PRIORITY": "A00",
+	"seqid": "0",
+	"scn": "1606523440394",
+	"rowid": "",
+	"tranid": "",
+	"columnNum": "1",
+	"afterColumnList": [{
+			"survey_user_sign_log_id": "873379",
+			"survey_user_name": "徐超",
+			"survey_user_code": "8000662280",
+			"lng": "120.610418",
+			"lat": "30.086145",
+			"location": "浙江省绍兴市越城区寺东街靠近天谛公寓",
+			"data_json": "[{\"cityCode\":\"3306\",\"cityName\":\"绍兴市\",\"districtCode\":\"33060201\",\"districtName\":\"绍兴城区\",\"provinceCode\":\"浙江省\",\"provinceName\":\"浙江省\"}]",
+			"sign_status": "1",
+			"license_no": "",
+			"create_time": "2020-11-28 08:30:40"
+		}
+	]
+}
+
+]

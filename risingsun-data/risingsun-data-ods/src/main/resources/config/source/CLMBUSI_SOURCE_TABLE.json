@@ -1,0 +1,522 @@
+[
+  {
+    "tableName": "PRPLCOMPENSATE",
+    "rowkeyCols": [
+      "compensateno"
+    ],
+    "md5Cols": [
+      "compensateno"
+    ],
+    "indexTables": [
+    {
+      "alias": "INDEX_1",
+      "isUnique": false,
+      "keyCols": [
+        "registno"
+      ],
+      "md5Cols": [
+        "registno"
+      ]
+    },
+    {
+      "alias": "INDEX_2",
+      "isUnique": false,
+      "keyCols": [
+        "registno",
+        "claimno"
+      ],
+      "md5Cols": [
+        "registno",
+        "claimno"
+      ]
+    }
+  ]
+  },
+  {
+    "tableName": "MAX_PRPLCOMPENSATE",
+    "rowkeyCols": [
+      "registno",
+      "claimno"
+    ],
+    "md5Cols": [
+      "registno",
+      "claimno"
+    ]
+  },
+  {
+    "tableName": "PRPLREGIST",
+    "rowkeyCols": [
+      "registno"
+    ],
+    "md5Cols": [
+      "registno"
+    ]
+  },
+  {
+    "tableName": "PRPLCLAIM",
+    "rowkeyCols": [
+      "claimno"
+    ],
+    "md5Cols": [
+      "claimno"
+    ],
+    "indexTables": [
+      {
+        "alias": "INDEX_1",
+        "isUnique": false,
+        "keyCols": [
+          "registno",
+          "claimno"
+        ],
+        "md5Cols": [
+          "registno",
+          "claimno"
+        ]
+      },
+      {
+        "alias": "INDEX_2",
+        "isUnique": false,
+        "keyCols": [
+          "registno"
+        ],
+        "md5Cols": [
+          "registno"
+        ]
+      }
+    ]
+  },
+  {
+    "tableName": "PRPDUSER",
+    "rowkeyCols": [
+      "usercode"
+    ],
+    "md5Cols": [
+      "usercode"
+    ],
+    "indexTables": [
+      {
+        "alias": "INDEX_1",
+        "isUnique": false,
+        "keyCols": [
+          "comcode"
+        ],
+        "md5Cols": [
+          "comcode"
+        ]
+      }
+    ]
+  },
+  {
+    "tableName": "T_EDF_TASK",
+    "rowkeyCols": [
+      "taskid"
+    ],
+    "md5Cols": [
+      "taskid"
+    ],
+    "indexTables": [
+      {
+        "alias": "INDEX_1",
+        "isUnique": false,
+        "keyCols": [
+          "registno"
+        ],
+        "md5Cols": [
+          "registno"
+        ]
+      },
+      {
+        "alias": "INDEX_2",
+        "isUnique": false,
+        "keyCols": [
+          "businesskey"
+        ],
+        "md5Cols": [
+          "businesskey"
+        ]
+      },
+      {
+        "alias": "INDEX_3",
+        "isUnique": false,
+        "keyCols": [
+          "inbox"
+        ],
+        "md5Cols": [
+          "inbox"
+        ]
+      }
+    ]
+  },
+  {
+    "tableName": "MAX_TEDF_TASK_ENDTIME",
+    "rowkeyCols": [
+      "registno"
+    ],
+    "md5Cols": [
+      "registno"
+    ]
+  },
+  {
+    "tableName": "MAX_T_EDF_TASK",
+    "rowkeyCols": [
+      "registno"
+    ],
+    "md5Cols": [
+      "registno"
+    ],
+    "indexTables": [
+      {
+        "alias": "INDEX_1",
+        "isUnique": false,
+        "keyCols": [
+          "inbox",
+          "registno"
+        ],
+        "md5Cols": [
+          "inbox",
+          "registno"
+        ]
+      },
+      {
+        "alias": "INDEX_2",
+        "isUnique": false,
+        "keyCols": [
+          "inbox"
+        ],
+        "md5Cols": [
+          "inbox"
+        ]
+      }
+
+    ]
+  },
+  {
+    "tableName": "MAX_T_EDF_TASK_INBOX",
+    "rowkeyCols": [
+      "inbox"
+    ],
+    "md5Cols": [
+      "inbox"
+    ]
+  },
+  {
+    "tableName": "PRPLACCIDENTCASERELATED",
+    "rowkeyCols": [
+      "registno"
+    ],
+    "md5Cols": [
+      "registno"
+    ],
+    "indexTables": [
+      {
+        "alias": "INDEX_1",
+        "isUnique": false,
+        "keyCols": [
+          "accidentno"
+        ],
+        "md5Cols": [
+          "accidentno"
+        ]
+      }
+
+    ]
+  },
+  {
+    "tableName": "PRPLACCIDENTCHECK",
+    "rowkeyCols": [
+      "accidentno"
+    ],
+    "md5Cols": [
+      "accidentno"
+    ],
+    "indexTables": [
+      {
+        "alias": "INDEX_1",
+        "isUnique": false,
+        "keyCols": [
+          "checkercode"
+        ],
+        "md5Cols": [
+          "checkercode"
+        ]
+      }
+    ]
+  },
+  {
+    "tableName": "PRPLACCIDENTCERTIFICATE",
+    "rowkeyCols": [
+      "accidentno"
+    ],
+    "md5Cols": [
+      "accidentno"
+    ],
+    "indexTables": [
+      {
+        "alias": "INDEX_1",
+        "isUnique": false,
+        "keyCols": [
+          "collectoperatercode"
+        ],
+        "md5Cols": [
+          "collectoperatercode"
+        ]
+      }
+    ]
+  },
+  {
+    "tableName": "EDW_PRM_COMPANY_ORGAN",
+    "rowkeyCols": [
+      "comcode"
+    ],
+    "md5Cols": [
+      "comcode"
+    ]
+  },
+  {
+    "tableName": "T_PUB_POLICY_REGION_CFG",
+    "rowkeyCols": [
+      "org_id"
+    ],
+    "md5Cols": [
+      "org_id"
+    ],
+    "indexTables": [
+      {
+        "alias": "INDEX_1",
+        "isUnique": false,
+        "keyCols": [
+          "province_code",
+          "city_code",
+          "county_code"
+        ],
+        "md5Cols": [
+          "province_code",
+          "city_code",
+          "county_code"
+        ]
+      },
+      {
+        "alias": "INDEX_2",
+        "isUnique": false,
+        "keyCols": [
+          "org_code"
+        ],
+        "md5Cols": [
+          "org_code"
+        ]
+      },
+      {
+        "alias": "INDEX_3",
+        "isUnique": false,
+        "keyCols": [
+          "province_code",
+          "city_code",
+          "damageareadistrict"
+        ],
+        "md5Cols": [
+          "province_code",
+          "city_code",
+          "damageareadistrict"
+        ]
+      }
+    ]
+  },
+  {
+    "tableName": "PRPLPERSONLOSSAPPROVAL",
+    "rowkeyCols": [
+      "lossapprovalid"
+    ],
+    "md5Cols": [
+      "lossapprovalid"
+    ],
+    "indexTables": [
+      {
+        "alias": "INDEX_1",
+        "isUnique": false,
+        "keyCols": [
+          "lossapprovalcode"
+        ],
+        "md5Cols": [
+          "lossapprovalcode"
+        ]
+      }
+    ]
+  },
+  {
+    "tableName": "PRPLCLAIMLOSSITEMS",
+    "rowkeyCols": [
+      "id"
+    ],
+    "md5Cols": [
+      "id"
+    ],
+    "indexTables": [
+      {
+        "alias": "INDEX_1",
+        "isUnique": false,
+        "keyCols": [
+          "itemid"
+        ],
+        "md5Cols": [
+          "itemid"
+        ]
+      },
+      {
+        "alias": "INDEX_2",
+        "isUnique": false,
+        "keyCols": [
+          "registno"
+        ],
+        "md5Cols": [
+          "registno"
+        ]
+      }
+    ]
+  },
+  {
+    "tableName": "PRPLPERSON",
+    "rowkeyCols": [
+      "itemid"
+    ],
+    "md5Cols": [
+      "itemid"
+    ]
+  },
+  {
+    "tableName": "PRPLCARLOSSAPPROVAL",
+    "rowkeyCols": [
+      "lossapprovalid"
+    ],
+    "md5Cols": [
+      "lossapprovalid"
+    ],
+    "indexTables": [
+      {
+        "alias": "INDEX_1",
+        "isUnique": false,
+        "keyCols": [
+          "lossapprovalcode"
+        ],
+        "md5Cols": [
+          "lossapprovalcode"
+        ]
+      }
+    ]
+  },
+  {
+    "tableName": "PRPLPROPLOSSAPPROVAL",
+    "rowkeyCols": [
+      "lossapprovalid"
+    ],
+    "md5Cols": [
+      "lossapprovalid"
+    ],
+    "indexTables": [
+      {
+        "alias": "INDEX_1",
+        "isUnique": false,
+        "keyCols": [
+          "lossapprovalcode"
+        ],
+        "md5Cols": [
+          "lossapprovalcode"
+        ]
+      }
+    ]
+  },
+  {
+    "tableName": "PRPLACCIDENTINFO",
+    "rowkeyCols": [
+      "accidentno"
+    ],
+    "md5Cols": [
+      "accidentno"
+    ],
+    "indexTables": [
+      {
+        "alias": "INDEX_1",
+        "isUnique": false,
+        "keyCols": [
+          "damageareaprovince",
+          "damageareacity",
+          "damageareadistrict"
+        ],
+        "md5Cols": [
+          "damageareaprovince",
+          "damageareacity",
+          "damageareadistrict"
+        ]
+      }
+    ]
+  },
+  {
+    "tableName": "PRPLCASEGUIDANCEVRIFY",
+    "rowkeyCols": [
+      "id"
+    ],
+    "md5Cols": [
+      "id"
+    ]
+  },
+  {
+    "tableName": "MAX_PRPLCASEGUIDANCEVRIFY",
+    "rowkeyCols": [
+      "registno"
+    ],
+    "md5Cols": [
+      "registno"
+    ]
+  },
+  {
+    "tableName": "CONFIGBUSI_T_PUB_POLICY_REGION_CFG",
+    "rowkeyCols": [
+      "org_code"
+    ],
+    "md5Cols": [
+      "org_code"
+    ],
+    "indexTables": [
+      {
+        "alias": "INDEX_1",
+        "isUnique": false,
+        "keyCols": [
+          "county_code",
+          "city_code",
+          "province_code"
+        ],
+        "md5Cols": [
+          "county_code"
+        ]
+      }
+    ]
+  },
+  {
+    "tableName": "EMPLOYEE_COMPANY_STRUCTURE_BUSSINESS",
+    "rowkeyCols": [
+      "company_no"
+    ],
+    "md5Cols": [
+      "company_no"
+    ]
+  },
+  {
+    "tableName": "PRPLCLAIMLOSS",
+    "rowkeyCols": [
+      "id"
+    ],
+    "md5Cols": [
+      "id"
+    ]
+  },
+  {
+    "tableName": "PRPLCLAIMLOSS_SIGN",
+    "rowkeyCols": [
+      "registno",
+      "claimno"
+    ],
+    "md5Cols": [
+      "registno",
+      "claimno"
+    ]
+  }
+]

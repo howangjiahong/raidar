@@ -1,0 +1,38 @@
+[
+  {
+    "PRIORITY": "A00",
+    "afterColumnList": {
+      "FORMDATA_ID": 210210092707259234,
+      "FORM_ID": "e2c4cdc2-74b5-48c5-91d9-45904f1d1cf2",
+      "DATA_STATUS": "U",
+      "OWENER_USER": "U0001",
+      "INSERT_TIME": 1612920427000,
+      "INSERT_USER": "U0001",
+      "LASTMODIFY_TIME": 1612920427000,
+      "LASTMODIFY_USER": "U0001",
+      "OPERATE_TIME": "2021-04-05 09:27:07",
+      "DISTRICT_CODE": "",
+      "SURVEYOR_NAME": " ",
+      "SURVEYOR_CODE": "8000764584",
+      "CITY_CODE": "131000",
+      "PROVINCE_CODE": "130000",
+      "PROVINCE_NAME": "河北省",
+      "CITY_NAME": "廊坊市",
+      "DISTRICT_NAME": null,
+      "SURVEYOR_MOBILE": "13833629185",
+      "OPERATE_TYPE": "0",
+      "LAST_ASSIGN_TIME": "",
+      "SURVEYOR_TEL": ""
+    },
+    "columnNum": "1",
+    "loaderTime": "2021-02-10 10:11:22.550",
+    "opTs": "2021-02-10 09:27:07.000",
+    "operationType": "I",
+    "owner": "OMCC",
+    "rowid": "",
+    "scn": "1612920427000",
+    "seqid": "0",
+    "tableName": "T_CCIC_ONLINE_CLAIM_SIGN",
+    "tranid": ""
+  }
+]

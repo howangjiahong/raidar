@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sec>
+<sql order="1" system="" type="noloop" stage="select data" params="tableName:T_PUB_POLICY_REGION_CFG,topic:ZHLP_T00201_DEV">
+select
+ org_code as key
+,org_code
+,province_code
+,province_name
+,city_code
+,city_name
+,county_code
+,county_name
+,levl_2_cmpn_no
+,levl_2_cmpn_nm
+,etl_stat_cd as operationType
+,etl_sys_cd
+,etl_job
+,etl_src
+,etl_inst_dttm
+,etl_upd_dttm
+,concat(unix_timestamp(date_format(current_timestamp(),'yyyy-MM-dd'),'yyyy-MM-dd'),'000') as rowlock
+from CH_ZYY_ZHLP_DEV.DT_T_PUB_POLICY_REGION_CFG
+</sql>
+</sec>

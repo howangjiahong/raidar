@@ -1,0 +1,36 @@
+[
+  {
+    "tableName": "T_CCIC_GD_DOC",
+    "owner": "OMCC",
+    "tranid": "361132523970977726",
+    "loaderTime": "2021-01-26 18:00:00",
+    "columnNum": "11",
+    "opTs": "2020-09-10 13:15:05.261",
+    "operationType": "I",
+    "PRIORITY": "A00",
+    "afterColumnList": [
+      {
+        "formdata_id": "002",
+        "doc_id": "002",
+        "regist_no": "cc_regist_001",
+        "gd_no": "cc_gd_002",
+        "policy_no": "",
+        "call_request": "TS",
+        "remindtimes": "1",
+        "risk_code": "BUS",
+        "business_typename": "理赔",
+        "business_type": "02",
+        "business_projectname": "ZHLP",
+        "business_minorname": "CC",
+        "cur_nodename": "OMCC",
+        "cur_nodecode": "OMCC",
+        "proces_jigou": "33010000",
+        "subcomcode2": "33010000",
+        "gd_insert_time": "2021-01-26 18:00:00"
+      }
+    ],
+    "seqid": "0",
+    "scn": "111111",
+    "rowid": "AAArcyAOPAAL9leAAy"
+  }
+]

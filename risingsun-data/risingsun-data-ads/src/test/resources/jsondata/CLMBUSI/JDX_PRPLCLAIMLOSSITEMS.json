@@ -1,0 +1,24 @@
+[
+  {
+    "owner": "P09AUTOOWNER",
+    "tranid": "361132523970977726",
+    "loaderTime": "2020-08-15 10:37:14.969",
+    "columnNum": "4",
+    "opTs": "2020-08-15 10:37:14.959",
+    "operationType": "I",
+    "PRIORITY": "A01",
+    "afterColumnList": [
+      {
+        "lossapprovalid": "bus00000001",
+        "sumlossapproval": "1000.98",
+        "registno": "100001",
+        "id": "0000001",
+        "itemid": "21310001"
+      }
+    ],
+    "seqid": "0",
+    "tableName": "PRPLCLAIMLOSSITEMS",
+    "scn": "2020-08-15 10:37:14.959",
+    "rowid": "AAArcyAOPAAL9leAAy"
+  }
+]

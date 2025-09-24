@@ -1,0 +1,434 @@
+[
+  {
+    "targetTableName": "CLAIM_DWS_OCCUR_RP_DAY_NUM_CB",
+    "order": "1",
+    "combinationMap": [
+      {
+        "alias": "reportday",
+        "specialHandle": {
+          "handleName": "SubstringHandler",
+          "parameters": [
+            "${CLAIM_DWD_RP_DETAIL_INFO.report_time}",
+            "0",
+            "10"
+          ]
+        }
+      },
+      {
+        "alias": "md5_report_time",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${reportday}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5_report_time}",
+      "${reportday}",
+      "${CLAIM_DWD_RP_DETAIL_INFO.cb_county_code}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_RP_DETAIL_INFO",
+      "alias": "CLAIM_DWD_RP_DETAIL_INFO"
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_DETAIL_INFO.cb_province_code}",
+        "dstColumnName": "province_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_DETAIL_INFO.cb_city_code}",
+        "dstColumnName": "city_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_DETAIL_INFO.cb_county_code}",
+        "dstColumnName": "county_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_DETAIL_INFO.cb_county_code}",
+        "dstColumnName": "danger_county_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${reportday}",
+        "dstColumnName": "reportday",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "1",
+        "dstColumnName": "regist_num",
+        "accumulativeTag": "true"
+      }
+    ]
+  },
+  {
+    "targetTableName": "CLAIM_DWS_OCCUR_RP_DAY_NUM_CB",
+    "order": "2",
+    "combinationMap": [
+      {
+        "alias": "md5_report_date",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${CLAIM_DWD_RP_DETAIL_INFO.reportdate}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5_report_date}",
+      "${CLAIM_DWD_RP_DETAIL_INFO.reportdate}",
+      "${CLAIM_DWD_RP_DETAIL_INFO.cb_county_code}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_RP_DETAIL_INFO",
+      "alias": "CLAIM_DWD_RP_DETAIL_INFO"
+    },
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_RP_DETAIL_INFO.is_overtime60min_sign}",
+            "rightCondition": "0"
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_DETAIL_INFO.cb_province_code}",
+        "dstColumnName": "province_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_DETAIL_INFO.cb_city_code}",
+        "dstColumnName": "city_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_DETAIL_INFO.cb_county_code}",
+        "dstColumnName": "county_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_DETAIL_INFO.cb_county_code}",
+        "dstColumnName": "danger_county_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_DETAIL_INFO.reportdate}",
+        "dstColumnName": "reportday",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "1",
+        "dstColumnName": "arrive_60Min_num",
+        "accumulativeTag": "true"
+      }
+    ]
+  },
+  {
+    "targetTableName": "CLAIM_DWS_OCCUR_RP_DAY_NUM_CB",
+    "order": "3",
+    "combinationMap": [
+      {
+        "alias": "md5_report_date",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${CLAIM_DWD_RP_DETAIL_INFO.reportdate}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5_report_date}",
+      "${CLAIM_DWD_RP_DETAIL_INFO.reportdate}",
+      "${CLAIM_DWD_RP_DETAIL_INFO.cb_county_code}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_RP_DETAIL_INFO",
+      "alias": "CLAIM_DWD_RP_DETAIL_INFO"
+    },
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_RP_DETAIL_INFO.is_arrivesameday_sign}",
+            "rightCondition": "1"
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_DETAIL_INFO.cb_province_code}",
+        "dstColumnName": "province_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_DETAIL_INFO.cb_city_code}",
+        "dstColumnName": "city_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_DETAIL_INFO.cb_county_code}",
+        "dstColumnName": "county_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_DETAIL_INFO.cb_county_code}",
+        "dstColumnName": "danger_county_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_DETAIL_INFO.reportdate}",
+        "dstColumnName": "reportday",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "1",
+        "dstColumnName": "arrive_sameday_num",
+        "accumulativeTag": "true"
+      }
+    ]
+  },
+  {
+    "targetTableName": "CLAIM_DWS_OCCUR_RP_DAY_NUM_CB",
+    "order": "4",
+    "combinationMap": [
+      {
+        "alias": "md5_report_date",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${CLAIM_DWD_RP_DETAIL_INFO.reportdate}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5_report_date}",
+      "${CLAIM_DWD_RP_DETAIL_INFO.reportdate}",
+      "${CLAIM_DWD_RP_DETAIL_INFO.cb_county_code}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_RP_DETAIL_INFO",
+      "alias": "CLAIM_DWD_RP_DETAIL_INFO"
+    },
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_RP_DETAIL_INFO.isSurveyDay}",
+            "rightCondition": "1"
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_DETAIL_INFO.cb_province_code}",
+        "dstColumnName": "province_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_DETAIL_INFO.cb_city_code}",
+        "dstColumnName": "city_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_DETAIL_INFO.cb_county_code}",
+        "dstColumnName": "county_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_DETAIL_INFO.cb_county_code}",
+        "dstColumnName": "danger_county_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_DETAIL_INFO.reportdate}",
+        "dstColumnName": "reportday",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "1",
+        "dstColumnName": "report_on_scene_num",
+        "accumulativeTag": "true"
+      }
+    ]
+  },
+  {
+    "targetTableName": "CLAIM_DWS_OCCUR_RP_DAY_NUM_CB",
+    "order": "5",
+    "combinationMap": [
+      {
+        "alias": "md5_report_date",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${CLAIM_DWD_RP_DETAIL_INFO.reportdate}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5_report_date}",
+      "${CLAIM_DWD_RP_DETAIL_INFO.reportdate}",
+      "${CLAIM_DWD_RP_DETAIL_INFO.cb_county_code}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_RP_DETAIL_INFO",
+      "alias": "CLAIM_DWD_RP_DETAIL_INFO"
+    },
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_RP_DETAIL_INFO.is_check_frist_day_sign}",
+            "rightCondition": "1"
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_DETAIL_INFO.cb_province_code}",
+        "dstColumnName": "province_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_DETAIL_INFO.cb_city_code}",
+        "dstColumnName": "city_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_DETAIL_INFO.cb_county_code}",
+        "dstColumnName": "county_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_DETAIL_INFO.cb_county_code}",
+        "dstColumnName": "danger_county_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_DETAIL_INFO.reportdate}",
+        "dstColumnName": "reportday",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "1",
+        "dstColumnName": "check_frist_day_num",
+        "accumulativeTag": "true"
+      }
+    ]
+  },
+  {
+    "targetTableName": "CLAIM_DWS_OCCUR_RP_DAY_NUM_CB",
+    "order": "6",
+    "combinationMap": [
+      {
+        "alias": "md5_report_date",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${CLAIM_DWD_RP_DETAIL_INFO.reportdate}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5_report_date}",
+      "${CLAIM_DWD_RP_DETAIL_INFO.reportdate}",
+      "${CLAIM_DWD_RP_DETAIL_INFO.cb_county_code}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_RP_DETAIL_INFO",
+      "alias": "CLAIM_DWD_RP_DETAIL_INFO"
+    },
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_RP_DETAIL_INFO.is_offlinecase_sign}",
+            "rightCondition": "1"
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_DETAIL_INFO.cb_province_code}",
+        "dstColumnName": "province_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_DETAIL_INFO.cb_city_code}",
+        "dstColumnName": "city_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_DETAIL_INFO.cb_county_code}",
+        "dstColumnName": "county_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_DETAIL_INFO.cb_county_code}",
+        "dstColumnName": "danger_county_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_DETAIL_INFO.reportdate}",
+        "dstColumnName": "reportday",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "1",
+        "dstColumnName": "offline_case_num",
+        "accumulativeTag": "true"
+      }
+    ]
+  }
+]

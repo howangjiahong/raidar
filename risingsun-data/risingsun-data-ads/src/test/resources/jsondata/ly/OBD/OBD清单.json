@@ -1,0 +1,57 @@
+[
+  {
+    "tableName": "OBD_GPS",
+    "owner": "OBD",
+    "tranid": "361132523970977726",
+    "loaderTime": "2020-09-10 13:15:05.262",
+    "columnNum": "3",
+    "opTs": "20200910131505262",
+    "operationType": "I",
+    "PRIORITY": "A00",
+    "afterColumnList": [
+      {
+        "devicenumber": "devno1",
+        "simno": "8008008820",
+        "color": "red",
+        "time": "1388888888888",
+        "longitude": "147,258",
+        "latitude": "123,456",
+        "speed": "65",
+        "angle": "S",
+        "height": "2000",
+        "gsmsig": "60",
+        "satellitecount": "8",
+        "acc": "5",
+        "plateno": "沪001100",
+        "address": "上海市闵行区",
+        "mileage": "600000",
+        "brake": "1",
+        "recordvelocity": "180",
+        "gpsvalid": "1",
+        "brakingforce": "100"
+      }
+    ],
+    "seqid": "0",
+    "scn": "30200910131505262",
+    "rowid": "AAArcyAOPAAL9leAAy"
+  },
+  {
+    "tableName": "OBD_ORG_INFO",
+    "owner": "OBD",
+    "tranid": "361132523970977726",
+    "loaderTime": "2020-09-10 13:15:05.262",
+    "columnNum": "3",
+    "opTs": "20200910131505262",
+    "operationType": "I",
+    "PRIORITY": "A00",
+    "afterColumnList": [
+      {
+        "plateno": "沪001100",
+        "comcode3": "34011851"
+      }
+    ],
+    "seqid": "0",
+    "scn": "30200910131505262",
+    "rowid": "AAArcyAOPAAL9leAAy"
+  }
+]

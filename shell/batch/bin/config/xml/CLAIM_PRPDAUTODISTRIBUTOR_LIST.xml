@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sec>
+<sql order="2" system="" type="noloop" stage="select data" params="tableName:CLAIM_PRPDAUTODISTRIBUTOR_LIST,topic:ZHLP_T00201_DEV">
+select
+concat_ws('|',stat_dt,fac_cd,Fac_Org_No,Corp_Status) as key
+t1.Stat_Dt
+,t1.Fac_Cd
+,t1.FAC_NM
+,t1.Fac_Org_No
+,t1.Corp_Status
+,t1.Org_No_1
+,t1.Org_No_2
+,t1.Org_No_3
+,t1.Org_No_4
+,t1.Org_No_5
+,t1.Org_No_6
+,t1.Prvc_Cd
+,t1.City_Cd
+,t1.Coty_Cd
+,t1.Etl_Stat_Cd
+,t1.Etl_Sys_Cd
+,t1.Etl_Job
+,t1.Etl_Src
+,t1.Etl_Inst_Dttm
+,t1.Etl_Upd_Dttm
+,rowlock
+from  CH_ZYY_ZHLP_DEV.CLAIM_PRPDAUTODISTRIBUTOR_LIST_SEND where part_zone = date_format(current_timestamp(),'yyyyMMdd')
+</sql>
+</sec>
+

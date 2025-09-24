@@ -1,0 +1,78 @@
+[
+  {
+    "owner": "CLMBUSI",
+    "tableName": "PRPLREGIST",
+    "loaderTime": "2020-08-15 11:29:28.849",
+    "opTs": "2020-08-15 11:29:28.849",
+    "operationType": "I",
+    "PRIORITY": "A00",
+    "seqid": "0",
+    "scn": "1597462168849",
+    "rowid": "",
+    "tranid": "",
+    "columnNum": "1",
+    "afterColumnList": [
+      {
+        "registno": "44336995555",
+        "policytype": "2",
+        "allverifytime": "2020-08-15 11:29:28.849",
+        "comcode": "111111",
+        "casetp": "1"
+      }
+    ]
+  },
+  {
+    "owner": "CLMBUSI",
+    "tableName": "PRPLCOMPENSATE",
+    "loaderTime": "2020-08-15 11:29:28.849",
+    "opTs": "2020-08-15 11:29:28.849",
+    "operationType": "I",
+    "PRIORITY": "A00",
+    "seqid": "0",
+    "scn": "1597462168849",
+    "rowid": "",
+    "tranid": "",
+    "columnNum": "1",
+    "afterColumnList": [
+      {
+        "registno": "44336995555",
+        "claimno": "36666995555",
+        "compensateno": "2000000",
+        "sumpaid": "123",
+        "underwriteenddate": "2020-08-15 11:29:28.849",
+        "underwriteflag": "1",
+        "endcompensateflag": "1",
+        "validstatus": "",
+        "compensatemode": "1",
+        "recancelflag": ""
+      }
+    ]
+  },
+  {
+    "owner": "CLMBUSI",
+    "tableName": "PRPLCOMPENSATE",
+    "loaderTime": "2020-08-15 11:29:28.849",
+    "opTs": "2020-08-15 11:29:28.849",
+    "operationType": "I",
+    "PRIORITY": "A00",
+    "seqid": "0",
+    "scn": "1597462168849",
+    "rowid": "",
+    "tranid": "",
+    "columnNum": "1",
+    "afterColumnList": [
+      {
+        "registno": "44336995555",
+        "claimno": "36666994444",
+        "compensateno": "2000001",
+        "sumpaid": "456",
+        "underwriteenddate": "2020-07-10 11:29:28.849",
+        "underwriteflag": "1",
+        "endcompensateflag": "1",
+        "validstatus": "",
+        "compensatemode": "1",
+        "recancelflag": ""
+      }
+    ]
+  }
+]

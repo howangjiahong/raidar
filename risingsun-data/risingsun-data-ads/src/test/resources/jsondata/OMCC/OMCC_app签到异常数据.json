@@ -1,0 +1,40 @@
+[
+  {
+    "loaderTime": "2021-03-22 08:47:33.371",
+    "owner": "OMCC",
+    "tranid": "",
+    "columnNum": "1",
+    "opTs": "2021-03-21 08:13:08.000",
+    "PRIORITY": "A00",
+    "operationType": "D",
+    "afterColumnList": {
+      "INSERT_USER": "U0001",
+      "LAST_ASSIGN_TIME": "",
+      "SURVEYOR_MOBILE": " ",
+      "CITY_CODE": "150200",
+      "INSERT_TIME": 1616285588000,
+      "FORMDATA_ID": 210321081308643933,
+      "OPERATE_POST": "",
+      "OPERATE_TYPE": "1",
+      "PROVINCE_NAME": "内蒙古自治区",
+      "PROVINCE_CODE": "150000",
+      "OPERATE_SP": "",
+      "DATA_STATUS": "U",
+      "OPERATE_TIME": "2021-03-21 17:29:43",
+      "DISTRICT_NAME": "东河、九原",
+      "CITY_NAME": "包头市",
+      "DISTRICT_CODE": "15020004",
+      "OWENER_USER": "U0001",
+      "LASTMODIFY_TIME": 1616319013000,
+      "SURVEYOR_NAME": "黄龙",
+      "LASTMODIFY_USER": "U0001",
+      "FORM_ID": "e2c4cdc2-74b5-48c5-91d9-45904f1d1cf2",
+      "SURVEYOR_CODE": "8000640004",
+      "SURVEYOR_TEL": ""
+    },
+    "seqid": "0",
+    "rowid": "",
+    "scn": "1616285588000",
+    "tableName": "T_CCIC_APP_CLAIM_SIGN"
+  }
+]

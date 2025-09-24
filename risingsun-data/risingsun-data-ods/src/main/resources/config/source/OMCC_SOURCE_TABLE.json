@@ -1,0 +1,308 @@
+[
+  {
+    "tableName": "T_CCIC_GD_DOC",
+    "rowkeyCols": [
+      "formdata_id"
+    ],
+    "md5Cols": [
+      "formdata_id"
+    ],
+    "indexTables": [
+      {
+        "alias": "INDEX_1",
+        "isUnique": false,
+        "keyCols": [
+          "gd_no"
+        ],
+        "md5Cols": [
+          "gd_no"
+        ]
+      }
+    ]
+  },
+  {
+    "tableName": "T_CCIC_GD_COMPLAIN",
+    "rowkeyCols": [
+      "formdata_id"
+    ],
+    "md5Cols": [
+      "formdata_id"
+    ],
+    "indexTables": [
+      {
+        "alias": "INDEX_1",
+        "isUnique": false,
+        "keyCols": [
+          "gd_no"
+        ],
+        "md5Cols": [
+          "gd_no"
+        ]
+      }
+    ]
+  },
+  {
+    "tableName": "MAX_CC_GD_REGISTNO_DAY",
+    "rowkeyCols": [
+      "regist_no",
+      "call_request",
+      "gd_insert_day"
+    ],
+    "md5Cols": [
+      "regist_no"
+    ]
+  },
+  {
+    "tableName": "MIDDLE_CC_GD_POLICYNO_DAY",
+    "rowkeyCols": [
+      "policy_no",
+      "gd_insert_day"
+    ],
+    "md5Cols": [
+      "policy_no"
+    ],
+    "indexTables": [
+      {
+        "alias": "INDEX_1",
+        "isUnique": false,
+        "keyCols": [
+          "policy_no",
+          "CB_call_request"
+        ],
+        "md5Cols": [
+          "policy_no",
+          "CB_call_request"
+        ]
+      },
+      {
+        "alias": "INDEX_2",
+        "isUnique": false,
+        "keyCols": [
+          "policy_no",
+          "BY_call_request"
+        ],
+        "md5Cols": [
+          "policy_no",
+          "BY_call_request"
+        ]
+      },
+      {
+        "alias": "INDEX_3",
+        "isUnique": false,
+        "keyCols": [
+          "policy_no",
+          "TS_call_request"
+        ],
+        "md5Cols": [
+          "policy_no",
+          "TS_call_request"
+        ]
+      }
+    ]
+  },
+  {
+    "tableName": "MIDDLE_CC_GD_REGISTNO",
+    "rowkeyCols": [
+      "regist_no"
+    ],
+    "md5Cols": [
+      "regist_no"
+    ],
+    "indexTables": [
+      {
+        "alias": "INDEX_1",
+        "isUnique": false,
+        "keyCols": [
+          "regist_no",
+          "CB_call_request"
+        ],
+        "md5Cols": [
+          "regist_no",
+          "CB_call_request"
+        ]
+      },
+      {
+        "alias": "INDEX_2",
+        "isUnique": false,
+        "keyCols": [
+          "regist_no",
+          "BY_call_request"
+        ],
+        "md5Cols": [
+          "regist_no",
+          "BY_call_request"
+        ]
+      },
+      {
+        "alias": "INDEX_3",
+        "isUnique": false,
+        "keyCols": [
+          "regist_no",
+          "TS_call_request"
+        ],
+        "md5Cols": [
+          "regist_no",
+          "TS_call_request"
+        ]
+      }
+    ]
+  },
+  {
+    "tableName": "MIDDLE_CC_GD_POLICYNO",
+    "rowkeyCols": [
+      "policy_no"
+    ],
+    "md5Cols": [
+      "policy_no"
+    ],
+    "indexTables": [
+      {
+        "alias": "INDEX_1",
+        "isUnique": false,
+        "keyCols": [
+          "policy_no",
+          "CB_call_request"
+        ],
+        "md5Cols": [
+          "policy_no",
+          "CB_call_request"
+        ]
+      },
+      {
+        "alias": "INDEX_2",
+        "isUnique": false,
+        "keyCols": [
+          "policy_no",
+          "BY_call_request"
+        ],
+        "md5Cols": [
+          "policy_no",
+          "BY_call_request"
+        ]
+      },
+      {
+        "alias": "INDEX_3",
+        "isUnique": false,
+        "keyCols": [
+          "policy_no",
+          "TS_call_request"
+        ],
+        "md5Cols": [
+          "policy_no",
+          "TS_call_request"
+        ]
+      }
+    ]
+  },
+  {
+    "tableName": "T_CCIC_SURVEYOR",
+    "rowkeyCols": [
+      "formdata_id"
+    ],
+    "md5Cols": [
+      "formdata_id"
+    ]
+  },
+  {
+    "tableName": "T_CCIC_SURVEYOR_AREA",
+    "rowkeyCols": [
+      "formdata_id"
+    ],
+    "md5Cols": [
+      "formdata_id"
+    ]
+  },
+  {
+    "tableName": "T_CCIC_SURVEYOR_WORK",
+    "rowkeyCols": [
+      "formdata_id",
+      "duty_day",
+      "line_id"
+    ],
+    "md5Cols": [
+      "formdata_id"
+    ]
+  },
+  {
+    "tableName": "T_CCIC_APP_CLAIM_SIGN",
+    "rowkeyCols": [
+      "formdata_id"
+    ],
+    "md5Cols": [
+      "formdata_id"
+    ]
+  },
+  {
+    "tableName": "MAX_CC_APP_CLAIM_SIGN",
+    "rowkeyCols": [
+      "surveyor_code"
+    ],
+    "md5Cols": [
+      "surveyor_code"
+    ]
+  },
+  {
+    "tableName": "T_CCIC_ONLINE_CLAIM_SIGN",
+    "rowkeyCols": [
+      "formdata_id"
+    ],
+    "md5Cols": [
+      "formdata_id"
+    ]
+  },
+  {
+    "tableName": "MAX_CC_ONLINE_CLAIM_SIGN",
+    "rowkeyCols": [
+      "surveyor_code"
+    ],
+    "md5Cols": [
+      "surveyor_code"
+    ]
+  },
+  {
+    "tableName": "MAX_CC_GD_POLICYNO",
+    "rowkeyCols": [
+      "policy_no",
+      "call_request"
+    ],
+    "md5Cols": [
+      "policy_no",
+      "call_request"
+    ]
+  },
+  {
+    "tableName": "MAX_CC_GD_REGISTNO",
+    "rowkeyCols": [
+      "regist_no",
+      "call_request"
+    ],
+    "md5Cols": [
+      "regist_no",
+      "call_request"
+    ]
+  },
+  {
+    "tableName": "CC_SURVEYOR_WORK_DUTYAREA",
+    "rowkeyCols": [
+      "surveyor_code",
+      "district_code",
+      "city_code",
+      "province_code"
+    ],
+    "md5Cols": [
+      "surveyor_code"
+    ],
+    "indexTables": [
+      {
+        "alias": "INDEX_1",
+        "isUnique": false,
+        "keyCols": [
+          "surveyor_code"
+        ],
+        "md5Cols": [
+          "surveyor_code"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,153 @@
+[
+  {
+    "tableName": "PRPLACCIDENTINFO",
+    "owner": "P09AUTOOWNER",
+    "tranid": "361132523970977726",
+    "loaderTime": "2020-09-10 13:15:05.262",
+    "columnNum": "11",
+    "opTs": "2020-09-10 13:15:05.261",
+    "operationType": "I",
+    "PRIORITY": "A00",
+    "afterColumnList": [
+      {
+        "survey_user_sign_log_id": "100",
+        "damageareaprovince": "SD",
+        "damageareacity": "QD",
+        "damageareadistrict": "ZDDD",
+        "usercode": "USER555",
+        "accidentno": "acc555",
+        "username": "阿三",
+        "mobile": "1388888888888",
+        "comcode": "34011851",
+        "registno": "reg555",
+        "reportdate": "2020-09-10 13:15:05.261",
+        "damagestartdate": "2020-09-10 13:15:05.261",
+        "reporthour": "13:15:05.261",
+        "damagestarthour": "13:15:05.261",
+        "damageareacode": "SH",
+        "lng": "123.456",
+        "lat": "567.890",
+        "damageaddressx": "147.258",
+        "damageaddressy": "852.963",
+        "damageaddress": "天马广场",
+        "survey_user_code": "USER555",
+        "sign_status": "5"
+      }
+    ],
+    "seqid": "0",
+    "scn": "20200920131505268",
+    "rowid": "AAArcyAOPAAL9leAAy"
+  },
+  {
+    "tableName": "PRPDUSER",
+    "owner": "P09AUTOOWNER",
+    "tranid": "361132523970977726",
+    "loaderTime": "2020-09-10 13:15:05.262",
+    "columnNum": "3",
+    "opTs": "20200920131505262",
+    "operationType": "I",
+    "PRIORITY": "A00",
+    "afterColumnList": [
+      {
+        "usercode": "USER555",
+        "username": "阿三",
+        "comcode": "34011851",
+        "mobile": "1388888888888"
+      }
+    ],
+    "seqid": "0",
+    "scn": "20200920131505268",
+    "rowid": "AAArcyAOPAAL9leAAy"
+  },
+  {
+    "tableName": "PRPLREGIST",
+    "owner": "P09AUTOOWNER",
+    "tranid": "361132523970977726",
+    "loaderTime": "2020-09-10 13:15:05.262",
+    "columnNum": "7",
+    "opTs": "20200920131505262",
+    "operationType": "I",
+    "PRIORITY": "A00",
+    "afterColumnList": [
+      {
+        "usercode": "USER555",
+        "username": "阿三",
+        "mobile": "1388888888888",
+        "comcode": "34011851",
+        "registno": "reg555",
+        "reportdate": "2020-09-10 00:00:00.000",
+        "sceneregistfalg": "1",
+        "canceldate": "",
+        "isonlinecase": "1",
+        "reporthour": "13:15:05.888"
+      }
+    ],
+    "seqid": "0",
+    "scn": "20200920131505268",
+    "rowid": "AAArcyAOPAAL9leAAy"
+  },
+  {
+    "tableName": "PRPLACCIDENTCASERELATED",
+    "owner": "P09AUTOOWNER",
+    "tranid": "361132523970977726",
+    "loaderTime": "2020-09-10 13:15:05.262",
+    "columnNum": "14",
+    "opTs": "20200920131505262",
+    "operationType": "I",
+    "PRIORITY": "A00",
+    "afterColumnList": [
+      {
+        "usercode": "USER555",
+        "username": "阿三",
+        "mobile": "1388888888888",
+        "comcode": "34011851",
+        "registno": "reg555",
+        "reportdate": "2020-09-10 13:15:05.262",
+        "reporthour": "13:15:05.261",
+        "lng": "123.456",
+        "lat": "567.890",
+        "sign_status": "5",
+        "inbox": "USER555",
+        "isphonestraight": "22",
+        "taskcatalog": "Check",
+        "accidentno": "acc555"
+      }
+    ],
+    "seqid": "0",
+    "scn": "20200920131505268",
+    "rowid": "AAArcyAOPAAL9leAAy"
+  },
+  {
+    "tableName": "PRPLACCIDENTCHECK",
+    "owner": "P09AUTOOWNER",
+    "tranid": "361132523970977726",
+    "loaderTime": "2020-09-10 13:15:05.262",
+    "columnNum": "15",
+    "opTs": "20200920131505262",
+    "operationType": "I",
+    "PRIORITY": "A00",
+    "afterColumnList": [
+      {
+        "usercode": "USER555",
+        "checkercode": "USER555",
+        "username": "阿三",
+        "mobile": "1388888888888",
+        "comcode": "34011851",
+        "registno": "reg555",
+        "reportdate": "2020-09-10 13:15:05.262",
+        "reporthour": "13:15:05.261",
+        "lng": "123.456",
+        "lat": "567.890",
+        "sign_status": "5",
+        "inbox": "USER555",
+        "isphonestraight": "22",
+        "taskcatalog": "Check",
+        "accidentno": "acc555",
+        "checkdate": "20200920131505262"
+      }
+    ],
+    "seqid": "0",
+    "scn": "20200920131505268",
+    "rowid": "AAArcyAOPAAL9leAAy"
+  }
+]

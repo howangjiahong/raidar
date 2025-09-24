@@ -1,0 +1,28 @@
+[{
+		"owner": "mobileclaim",
+		"tableName": "mc_survey_user_sign_log",
+		"loaderTime": "2020-10-16 08:28:47",
+		"opTs": "2020-10-16 08:28:47",
+		"operationType": "I",
+		"PRIORITY": "A00",
+		"seqid": "0",
+		"scn": "1602808127796",
+		"rowid": "",
+		"tranid": "",
+		"columnNum": "1",
+		"afterColumnList": [{
+				"survey_user_sign_log_id": "680324",
+				"survey_user_name": "王佳明",
+				"survey_user_code": "8000653333",
+				"lng": "115.624517",
+				"lat": "34.428046",
+				"location": "河南省商丘市梁园区平原中路26号靠近商丘华商农村商业银行(保湾分理处)",
+				"data_json": "",
+				"sign_status": "0",
+				"license_no": "",
+				"create_time": "2020-10-16 08:28:47"
+			}
+		]
+	}
+
+]

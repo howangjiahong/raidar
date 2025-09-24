@@ -1,0 +1,511 @@
+[
+  {
+    "targetTableName": "CLAIM_DWS_CC_RP_NUM",
+    "order": "1",
+    "combinationMap": [
+      {
+        "alias": "md5_comcode",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${CLAIM_DWD_CC_GD_DETAIL_INFO.comcode}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5_comcode}",
+      "${CLAIM_DWD_CC_GD_DETAIL_INFO.comcode}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_CC_GD_DETAIL_INFO",
+      "alias": "CLAIM_DWD_CC_GD_DETAIL_INFO"
+    },
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_CC_GD_DETAIL_INFO.call_request}",
+            "rightCondition": "CB"
+          }
+        },
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "<>",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_CC_GD_DETAIL_INFO.cur_nodecode}",
+            "rightCondition": "JA"
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${CLAIM_DWD_CC_GD_DETAIL_INFO.comcode}",
+        "dstColumnName": "comcode",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "1",
+        "dstColumnName": "cb_retention_gd_num",
+        "accumulativeTag": "true"
+      }
+    ]
+
+  },
+  {
+    "targetTableName": "CLAIM_DWS_CC_RP_NUM",
+    "order": "2",
+    "combinationMap": [
+      {
+        "alias": "md5_comcode",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${CLAIM_DWD_CC_GD_DETAIL_INFO.comcode}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5_comcode}",
+      "${CLAIM_DWD_CC_GD_DETAIL_INFO.comcode}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_CC_GD_DETAIL_INFO",
+      "alias": "CLAIM_DWD_CC_GD_DETAIL_INFO"
+    },
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_CC_GD_DETAIL_INFO.call_request}",
+            "rightCondition": "BY"
+          }
+        },
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "<>",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_CC_GD_DETAIL_INFO.cur_nodecode}",
+            "rightCondition": "JA"
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${CLAIM_DWD_CC_GD_DETAIL_INFO.comcode}",
+        "dstColumnName": "comcode",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "1",
+        "dstColumnName": "by_retention_gd_num",
+        "accumulativeTag": "true"
+      }
+    ]
+
+  },
+  {
+    "targetTableName": "CLAIM_DWS_CC_RP_NUM",
+    "order": "3",
+    "combinationMap": [
+      {
+        "alias": "md5_comcode",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${CLAIM_DWD_CC_GD_DETAIL_INFO.comcode}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5_comcode}",
+      "${CLAIM_DWD_CC_GD_DETAIL_INFO.comcode}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_CC_GD_DETAIL_INFO",
+      "alias": "CLAIM_DWD_CC_GD_DETAIL_INFO"
+    },
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_CC_GD_DETAIL_INFO.call_request}",
+            "rightCondition": "TS"
+          }
+        },
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "<>",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_CC_GD_DETAIL_INFO.cur_nodecode}",
+            "rightCondition": "JA"
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${CLAIM_DWD_CC_GD_DETAIL_INFO.comcode}",
+        "dstColumnName": "comcode",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "1",
+        "dstColumnName": "ts_retention_gd_num",
+        "accumulativeTag": "true"
+      }
+    ]
+  },
+
+  {
+    "targetTableName": "CLAIM_DWS_CC_RP_NUM",
+    "order": "4",
+    "combinationMap": [
+      {
+        "alias": "md5_comcode",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${CLAIM_DWD_CC_GD_REGISTNO_INFO.comcode}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5_comcode}",
+      "${CLAIM_DWD_CC_GD_REGISTNO_INFO.comcode}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_CC_GD_REGISTNO_INFO",
+      "alias": "CLAIM_DWD_CC_GD_REGISTNO_INFO"
+    },
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_CC_GD_REGISTNO_INFO.is_CB_ZL}",
+            "rightCondition": "1"
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${CLAIM_DWD_CC_GD_REGISTNO_INFO.comcode}",
+        "dstColumnName": "comcode",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "1",
+        "dstColumnName": "cb_retention_regist_num",
+        "accumulativeTag": "true"
+      }
+    ]
+  },
+  {
+    "targetTableName": "CLAIM_DWS_CC_RP_NUM",
+    "order": "5",
+    "combinationMap": [
+      {
+        "alias": "md5_comcode",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${CLAIM_DWD_CC_GD_POLICYNO_INFO.comcode}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5_comcode}",
+      "${CLAIM_DWD_CC_GD_POLICYNO_INFO.comcode}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_CC_GD_POLICYNO_INFO",
+      "alias": "CLAIM_DWD_CC_GD_POLICYNO_INFO"
+    },
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_CC_GD_POLICYNO_INFO.is_CB_ZL}",
+            "rightCondition": "1"
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${CLAIM_DWD_CC_GD_POLICYNO_INFO.comcode}",
+        "dstColumnName": "comcode",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "1",
+        "dstColumnName": "cb_retention_policy_num",
+        "accumulativeTag": "true"
+      }
+    ]
+  },
+
+  {
+    "targetTableName": "CLAIM_DWS_CC_RP_NUM",
+    "order": "6",
+    "combinationMap": [
+      {
+        "alias": "md5_comcode",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${CLAIM_DWD_CC_GD_REGISTNO_INFO.comcode}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5_comcode}",
+      "${CLAIM_DWD_CC_GD_REGISTNO_INFO.comcode}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_CC_GD_REGISTNO_INFO",
+      "alias": "CLAIM_DWD_CC_GD_REGISTNO_INFO"
+    },
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_CC_GD_REGISTNO_INFO.is_BY_ZL}",
+            "rightCondition": "1"
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${CLAIM_DWD_CC_GD_REGISTNO_INFO.comcode}",
+        "dstColumnName": "comcode",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "1",
+        "dstColumnName": "by_retention_regist_num",
+        "accumulativeTag": "true"
+      }
+    ]
+  },
+  {
+    "targetTableName": "CLAIM_DWS_CC_RP_NUM",
+    "order": "7",
+    "combinationMap": [
+      {
+        "alias": "md5_comcode",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${CLAIM_DWD_CC_GD_POLICYNO_INFO.comcode}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5_comcode}",
+      "${CLAIM_DWD_CC_GD_POLICYNO_INFO.comcode}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_CC_GD_POLICYNO_INFO",
+      "alias": "CLAIM_DWD_CC_GD_POLICYNO_INFO"
+    },
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_CC_GD_POLICYNO_INFO.is_BY_ZL}",
+            "rightCondition": "1"
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${CLAIM_DWD_CC_GD_POLICYNO_INFO.comcode}",
+        "dstColumnName": "comcode",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "1",
+        "dstColumnName": "by_retention_policy_num",
+        "accumulativeTag": "true"
+      }
+    ]
+  },
+
+  {
+    "targetTableName": "CLAIM_DWS_CC_RP_NUM",
+    "order": "8",
+    "combinationMap": [
+      {
+        "alias": "md5_comcode",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${CLAIM_DWD_CC_GD_REGISTNO_INFO.comcode}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5_comcode}",
+      "${CLAIM_DWD_CC_GD_REGISTNO_INFO.comcode}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_CC_GD_REGISTNO_INFO",
+      "alias": "CLAIM_DWD_CC_GD_REGISTNO_INFO"
+    },
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_CC_GD_REGISTNO_INFO.is_TS_ZL}",
+            "rightCondition": "1"
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${CLAIM_DWD_CC_GD_REGISTNO_INFO.comcode}",
+        "dstColumnName": "comcode",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "1",
+        "dstColumnName": "ts_retention_regist_num",
+        "accumulativeTag": "true"
+      }
+    ]
+  },
+  {
+    "targetTableName": "CLAIM_DWS_CC_RP_NUM",
+    "order": "9",
+    "combinationMap": [
+      {
+        "alias": "md5_comcode",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${CLAIM_DWD_CC_GD_POLICYNO_INFO.comcode}"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5_comcode}",
+      "${CLAIM_DWD_CC_GD_POLICYNO_INFO.comcode}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_CC_GD_POLICYNO_INFO",
+      "alias": "CLAIM_DWD_CC_GD_POLICYNO_INFO"
+    },
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_CC_GD_POLICYNO_INFO.is_TS_ZL}",
+            "rightCondition": "1"
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${CLAIM_DWD_CC_GD_POLICYNO_INFO.comcode}",
+        "dstColumnName": "comcode",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "1",
+        "dstColumnName": "ts_retention_policy_num",
+        "accumulativeTag": "true"
+      }
+    ]
+  }
+]

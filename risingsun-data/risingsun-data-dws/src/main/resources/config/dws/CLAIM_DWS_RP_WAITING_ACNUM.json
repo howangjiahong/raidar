@@ -1,0 +1,67 @@
+[
+  {
+    "targetTableName": "CLAIM_DWS_RP_WAITING_ACNUM",
+    "order": "1",
+    "combinationMap": [
+      {
+        "alias":"reportdate",
+        "specialHandle":{
+          "handleName":"ReportDateHandler",
+          "parameters":[
+            "${CLAIM_DWD_RP_WAITING_DETAIL.reportdate}"
+          ]
+        }
+      },
+      {
+        "alias":"md5reportdate",
+        "specialHandle":{
+          "handleName":"Md5Handler",
+          "parameters":[
+            "${reportdate}"
+          ]
+        }
+      }
+    ],
+    "rowKey":[
+      "${md5reportdate}",
+      "${reportdate}",
+      "${CLAIM_DWD_RP_WAITING_DETAIL.comcode}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_RP_WAITING_DETAIL",
+      "alias": "CLAIM_DWD_RP_WAITING_DETAIL"
+    },
+    "columnList": [
+      {
+        "srcColumnName": "1",
+        "dstColumnName": "regist_num",
+        "accumulativeTag": "true"
+      },
+      {
+        "srcColumnName": "${reportdate}",
+        "dstColumnName": "reportdate",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_WAITING_DETAIL.damageareaprovince}",
+        "dstColumnName": "province_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_WAITING_DETAIL.damageareacity}",
+        "dstColumnName": "city_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_WAITING_DETAIL.damageareadistrict}",
+        "dstColumnName": "county_code",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_RP_WAITING_DETAIL.survey_user_code}",
+        "dstColumnName": "survey_user_code",
+        "accumulativeTag": "false"
+      }
+    ]
+  }
+]

@@ -1,0 +1,395 @@
+[
+  {
+    "sourceSystem": "CLMBUSI",
+    "targetTableName": "CLAIM_DWD_OVERTIME_CASESINFO",
+    "order": "1",
+    "targetScn": [
+      "PRPLREGIST",
+      "PRPLACCIDENTCASERELATED",
+      "PRPLACCIDENTINFO",
+      "PRPLACCIDENTCHECK",
+      "MC_CASE_TASK",
+      "PRPDUSER",
+      "MC_SURVEY_USER_SIGN_LOG"
+    ],
+    "combinationMap": [
+      {
+        "alias": "md5registno",
+        "specialHandle": {
+          "handleName": "Md5Handler",
+          "parameters": [
+            "${PRPLREGIST.registno}"
+          ]
+        }
+      },
+      {
+        "alias": "report_time",
+        "specialHandle": {
+          "handleName": "ReportDataHourHandler",
+          "parameters": [
+            "${PRPLREGIST.reportdate}",
+            "${PRPLREGIST.reporthour}"
+          ]
+        }
+      },
+      {
+        "alias": "reportdate",
+        "specialHandle": {
+          "handleName": "SubstringHandler",
+          "parameters": [
+            "${PRPLREGIST.reportdate}",
+            "0",
+            "10"
+          ]
+        }
+      },
+      {
+        "alias": "checkdate",
+        "specialHandle": {
+          "handleName": "SubstringHandler",
+          "parameters": [
+            "${PRPLACCIDENTCHECK.checkdate}",
+            "0",
+            "10"
+          ]
+        }
+      }
+    ],
+    "rowKey": [
+      "${md5registno}",
+      "${PRPLREGIST.registno}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLMBUSI.PRPLREGIST",
+      "alias": "PRPLREGIST"
+    },
+    "relations": [
+      {
+        "sourceTableName": "CLMBUSI.PRPLACCIDENTCASERELATED",
+        "relationType": "inner",
+        "alias": "PRPLACCIDENTCASERELATED",
+        "on": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${PRPLREGIST.registno}",
+                "rightCondition": "${PRPLACCIDENTCASERELATED.registno}"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "sourceTableName": "CLMBUSI.PRPLACCIDENTINFO",
+        "relationType": "inner",
+        "alias": "PRPLACCIDENTINFO",
+        "on": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${PRPLACCIDENTCASERELATED.accidentno}",
+                "rightCondition": "${PRPLACCIDENTINFO.accidentno}"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "sourceTableName": "CLMBUSI.PRPLACCIDENTCHECK",
+        "relationType": "left",
+        "alias": "PRPLACCIDENTCHECK",
+        "on": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${PRPLACCIDENTINFO.accidentno}",
+                "rightCondition": "${PRPLACCIDENTCHECK.accidentno}"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "sourceTableName": "YDLPBUSI.MAX_MC_CASE_TASK",
+        "relationType": "left",
+        "alias": "MAX_MC_CASE_TASK",
+        "on": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${PRPLREGIST.registno}",
+                "rightCondition": "${MAX_MC_CASE_TASK.regist_no}"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "sourceTableName": "CLMBUSI.PRPDUSER",
+        "relationType": "left",
+        "alias": "PRPDUSER",
+        "on": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${PRPLACCIDENTCHECK.checkercode}",
+                "rightCondition": "${PRPDUSER.usercode}"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "sourceTableName": "YDLPBUSI.MC_SURVEY_USER_SIGN_LOG",
+        "relationType": "left",
+        "alias": "MC_SURVEY_USER_SIGN_LOG",
+        "on": {
+          "operatorSymbol": "and",
+          "conditionList": [
+            {
+              "conditionType": "simple",
+              "conditionContext": {
+                "expression": {
+                  "expressionType": "=",
+                  "dataType": "String",
+                  "formatter": ""
+                },
+                "leftCondition": "${MC_SURVEY_USER_SIGN_LOG.survey_user_code}",
+                "rightCondition": "${PRPDUSER.usercode}"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "<>",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${PRPLREGIST.isonlinecase}",
+            "rightCondition": "1"
+          }
+        },
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${PRPLREGIST.sceneregistfalg}",
+            "rightCondition": "1"
+          }
+        },
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${PRPLREGIST.canceldate}",
+            "rightCondition": ""
+          }
+        },
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${PRPLACCIDENTCHECK.checkdate}",
+            "rightCondition": ""
+          }
+        },
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${MAX_MC_CASE_TASK.arrive_time}",
+            "rightCondition": ""
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "${PRPLREGIST.registno}",
+        "dstColumnName": "registno",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${PRPLACCIDENTCHECK.checkercode}",
+        "dstColumnName": "survey_user_code",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${PRPDUSER.username}",
+        "dstColumnName": "survey_user_name",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${PRPDUSER.comcode}",
+        "dstColumnName": "comcode",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MAX_MC_CASE_TASK.arrive_time}",
+        "dstColumnName": "arrive_time",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${checkdate}",
+        "dstColumnName": "checkdate",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MC_SURVEY_USER_SIGN_LOG.arrive_lng}",
+        "dstColumnName": "survey_user_lng",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${MC_SURVEY_USER_SIGN_LOG.arrive_lat}",
+        "dstColumnName": "survey_user_lat",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${report_time}",
+        "dstColumnName": "report_time",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${reportdate}",
+        "dstColumnName": "reportdate",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${PRPLREGIST.reporthour}",
+        "dstColumnName": "reporthour",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${PRPLACCIDENTINFO.damageareaprovince}",
+        "dstColumnName": "damageareaprovince",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${PRPLACCIDENTINFO.damageareacity}",
+        "dstColumnName": "damageareacity",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${PRPLACCIDENTINFO.damageareadistrict}",
+        "dstColumnName": "damageareadistrict",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${PRPLACCIDENTINFO.damageareaprovince}",
+        "dstColumnName": "province_code",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${PRPLACCIDENTINFO.damageareacity}",
+        "dstColumnName": "city_code",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${PRPLACCIDENTINFO.damageareadistrict}",
+        "dstColumnName": "county_code",
+        "validate": "",
+        "priority": ""
+      },
+
+      {
+        "srcColumnName": "${PRPLACCIDENTINFO.damageaddressx}",
+        "dstColumnName": "damageaddressx",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${PRPLACCIDENTINFO.damageaddressy}",
+        "dstColumnName": "damageaddressy",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${PRPLACCIDENTINFO.damageaddress}",
+        "dstColumnName": "damageaddress",
+        "validate": "",
+        "priority": ""
+      },
+      {
+        "srcColumnName": "${PRPDUSER.mobile}",
+        "dstColumnName": "mobile",
+        "validate": "",
+        "priority": ""
+      }
+    ]
+  }
+]

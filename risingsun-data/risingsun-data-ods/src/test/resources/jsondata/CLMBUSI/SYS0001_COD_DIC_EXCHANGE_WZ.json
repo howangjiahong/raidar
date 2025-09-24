@@ -1,0 +1,47 @@
+[
+  {
+    "owner": "P09AUTOOWNER",
+    "tranid": "361132523970977726",
+    "loaderTime": "2020-08-15 13:15:05.262",
+    "columnNum": "17",
+    "opTs": "2020-08-15 13:15:05.261",
+    "operationType": "I",
+    "PRIORITY": "A00",
+    "afterColumnList": [
+      {
+        "policy_id": "ABC1234567",
+        "start_revision_id": "123455555555555",
+        "org_code": "aaaaaaaaaaaaaaaaa",
+        "policy_no": "AAA",
+        "product_code": "CCCC",
+        "due_premium": "DDDDDD"
+      }
+    ],
+    "seqid": "0",
+    "tableName": "T1_PA_PL_POLICY_L",
+    "scn": "2020-08-15 13:15:05.261",
+    "rowid": "AAArcyAOPAAL9leAAy"
+  },
+  {
+    "owner": "P09AUTOOWNER",
+    "tranid": "361132523970977726",
+    "loaderTime": "2020-08-15 13:15:05.262",
+    "columnNum": "17",
+    "opTs": "2020-08-15 13:15:05.261",
+    "operationType": "I",
+    "PRIORITY": "A00",
+    "afterColumnList": [
+      {
+        "comcode": "aaaaaaaaaaaaaaaaa",
+        "comcode1": "AAA",
+        "comcode2": "BBBB",
+        "comcode3": "CCCC",
+        "comcode4": "DDDDD"
+      }
+    ],
+    "seqid": "0",
+    "tableName": "EDW_PRM_COMPANY_ORGAN",
+    "scn": "2020-08-15 13:15:05.261",
+    "rowid": "AAArcyAOPAAL9leAAy"
+  }
+]

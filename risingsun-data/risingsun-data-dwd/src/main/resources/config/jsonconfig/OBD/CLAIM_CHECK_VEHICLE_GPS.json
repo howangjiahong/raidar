@@ -1,0 +1,210 @@
+[{
+  "sourceSystem": "OBD",
+  "targetTableName": "CLAIM_CHECK_VEHICLE_GPS",
+  "order": "1",
+  "targetScn":[
+    "OBD_GPS",
+    "ORG_INFO"
+  ],
+  "combinationMap": [
+    {
+      "alias":"md5Plateno",
+      "specialHandle":{
+        "handleName":"Md5Handler",
+        "parameters":[
+          "${OBD_GPS.plateno}"
+        ]
+      }
+    },
+    {
+      "alias":"time2date",
+      "specialHandle":{
+        "handleName":"TimestampToDateHandler",
+        "parameters":[
+          "${OBD_GPS.time}",
+          "yyyy-MM-dd HH:mm:ss"
+        ]
+      }
+    },
+    {
+      "alias": "statistic_time",
+      "specialHandle": {
+        "handleName": "SubstringHandler",
+        "parameters": [
+          "${time2date}",
+          "0",
+          "10"
+        ]
+      }
+    }
+  ],
+  "rowKey":[
+    "${md5Plateno}",
+    "${OBD_GPS.plateno}",
+    "${OBD_GPS.time}"
+  ],
+  "sourcePrimaryTable": {
+    "tableName": "OBD.GPS",
+    "alias": "OBD_GPS"
+  },
+  "relations": [
+    {
+      "sourceTableName": "OBD.ORG_INFO",
+      "relationType": "inner",
+      "alias": "ORG_INFO",
+      "source": false,
+      "on": {
+        "operatorSymbol": "and",
+        "conditionList": [
+          {
+            "conditionType": "simple",
+            "conditionContext": {
+              "expression": {
+                "expressionType": "=",
+                "dataType": "String",
+                "formatter": ""
+              },
+              "leftCondition": "${OBD_GPS.plateno}",
+              "rightCondition": "${ORG_INFO.plateno}"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "columnList": [
+    {
+      "srcColumnName":"${ORG_INFO.comcode}",
+      "dstColumnName":"comcode",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${OBD_GPS.devicenumber}",
+      "dstColumnName":"devicenumber",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${OBD_GPS.simno}",
+      "dstColumnName":"simno",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${OBD_GPS.color}",
+      "dstColumnName":"color",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${OBD_GPS.longitude}",
+      "dstColumnName":"longitude",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${OBD_GPS.latitude}",
+      "dstColumnName":"latitude",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${OBD_GPS.speed}",
+      "dstColumnName":"speed",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${OBD_GPS.angle}",
+      "dstColumnName":"angle",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${OBD_GPS.height}",
+      "dstColumnName":"height",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${OBD_GPS.gsmsig}",
+      "dstColumnName":"gsmsig",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${OBD_GPS.satellitecount}",
+      "dstColumnName":"satellitecount",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${OBD_GPS.acc}",
+      "dstColumnName":"acc",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${OBD_GPS.plateno}",
+      "dstColumnName":"plateno",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${OBD_GPS.address}",
+      "dstColumnName":"address",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${OBD_GPS.mileage}",
+      "dstColumnName":"mileage",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${OBD_GPS.brake}",
+      "dstColumnName":"brake",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${OBD_GPS.recordvelocity}",
+      "dstColumnName":"recordvelocity",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${OBD_GPS.gpsvalid}",
+      "dstColumnName":"gpsvalid",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${OBD_GPS.brakingforce}",
+      "dstColumnName":"brakingforce",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${OBD_GPS.time}",
+      "dstColumnName":"time_original",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${time2date}",
+      "dstColumnName":"gps_time",
+      "validate":"",
+      "priority":""
+    },
+    {
+      "srcColumnName":"${statistic_time}",
+      "dstColumnName":"statistic_time",
+      "validate":"",
+      "priority":""
+    }
+  ]
+}
+]

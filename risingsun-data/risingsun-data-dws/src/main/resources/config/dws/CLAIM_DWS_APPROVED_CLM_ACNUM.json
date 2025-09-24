@@ -1,0 +1,95 @@
+[
+  {
+    "targetTableName": "CLAIM_DWS_APPROVED_CLM_ACNUM",
+    "order": "1",
+    "combinationMap": [
+      {
+        "alias":"md5ComCode",
+        "specialHandle":{
+          "handleName":"Md5Handler",
+          "parameters":[
+            "${CLAIM_DWD_APPROVED_CLM_MONY.comcode}"
+          ]
+        }
+      },
+      {
+        "alias":"realUnderwriteenddate",
+        "specialHandle":{
+          "handleName":"SubstringHandler",
+          "parameters":[
+            "${CLAIM_DWD_APPROVED_CLM_MONY.underwriteenddate}",
+            "0",
+            "10"
+          ]
+        }
+      }
+    ],
+    "rowKey":[
+      "${md5ComCode}",
+      "${CLAIM_DWD_APPROVED_CLM_MONY.comcode}",
+      "${realUnderwriteenddate}"
+    ],
+    "sourcePrimaryTable": {
+      "tableName": "CLAIM_DWD_APPROVED_CLM_MONY",
+      "alias": "CLAIM_DWD_APPROVED_CLM_MONY"
+    },
+    "where": {
+      "operatorSymbol": "and",
+      "conditionList": [
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_APPROVED_CLM_MONY.endcompensateflag}",
+            "rightCondition": "1"
+          }
+        },
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "notin",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_APPROVED_CLM_MONY.compensatemode}",
+            "rightCondition": "7,14"
+          }
+        },
+        {
+          "conditionType": "simple",
+          "conditionContext": {
+            "expression": {
+              "expressionType": "=",
+              "dataType": "String",
+              "formatter": ""
+            },
+            "leftCondition": "${CLAIM_DWD_APPROVED_CLM_MONY.recancelflag}",
+            "rightCondition": ""
+          }
+        }
+      ]
+    },
+    "columnList": [
+      {
+        "srcColumnName": "1",
+        "dstColumnName": "regist_num",
+        "accumulativeTag": "true"
+      },
+      {
+        "srcColumnName": "${realUnderwriteenddate}",
+        "dstColumnName": "underwriteenddate",
+        "accumulativeTag": "false"
+      },
+      {
+        "srcColumnName": "${CLAIM_DWD_APPROVED_CLM_MONY.comcode}",
+        "dstColumnName": "comcode",
+        "accumulativeTag": "false"
+      }
+    ]
+  }
+]
